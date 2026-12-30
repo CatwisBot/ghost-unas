@@ -1,0 +1,282 @@
+{{!< default}}
+
+{{> "ui/page-hero"
+    heroKicker="Lintas Kabar"
+    heroTitle="Pusat Informasi & Berita"
+    heroSubtitle="Informasi seputar akademik dan agenda Universitas Nasional, serta ragam berita umum terkini."
+}}
+
+<section class="bg-[#f6fdf8] py-8 sm:py-10 md:py-14" id="beritaSection">
+  <div class="mx-auto w-full max-w-[1180px] px-3 sm:px-5 md:px-6">
+
+    {{#get "posts" limit="100" filter="tag:-[galeri,kalender-akademik,akreditasi-prodi,akreditasi-institusi,prestasi]" include="tags"}}
+      <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 md:mb-8">
+        <div data-reveal class="flex items-center gap-3 rounded-xl border border-emerald-100 bg-white p-3 shadow-sm sm:p-4 opacity-0 translate-y-6 transition-all duration-700 ease-out">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white sm:h-11 sm:w-11">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-lg font-extrabold text-[#1a2a22] sm:text-xl">{{posts.length}}</p>
+            <p class="truncate text-[0.72rem] font-semibold text-slate-400 sm:text-xs">Total Berita</p>
+          </div>
+        </div>
+        <div data-reveal class="flex items-center gap-3 rounded-xl border border-emerald-100 bg-white p-3 shadow-sm sm:p-4 opacity-0 translate-y-6 transition-all duration-700 ease-out">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white sm:h-11 sm:w-11">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118L2.049 8.1c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-lg font-extrabold text-[#1a2a22] sm:text-xl" id="featuredCount">--</p>
+            <p class="truncate text-[0.72rem] font-semibold text-slate-400 sm:text-xs">Featured</p>
+          </div>
+        </div>
+        <div data-reveal class="flex items-center gap-3 rounded-xl border border-emerald-100 bg-white p-3 shadow-sm sm:p-4 opacity-0 translate-y-6 transition-all duration-700 ease-out">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white sm:h-11 sm:w-11">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-lg font-extrabold text-[#1a2a22] sm:text-xl" id="tagCount">--</p>
+            <p class="truncate text-[0.72rem] font-semibold text-slate-400 sm:text-xs">Kategori</p>
+          </div>
+        </div>
+        <div data-reveal class="flex items-center gap-3 rounded-xl border border-emerald-100 bg-white p-3 shadow-sm sm:p-4 opacity-0 translate-y-6 transition-all duration-700 ease-out">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 text-white sm:h-11 sm:w-11">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-lg font-extrabold text-[#1a2a22] sm:text-xl" id="authorCount">--</p>
+            <p class="truncate text-[0.72rem] font-semibold text-slate-400 sm:text-xs">Penulis</p>
+          </div>
+        </div>
+      </div>
+    {{/get}}
+
+    <div class="mb-6 rounded-xl border border-emerald-100 bg-white p-3 shadow-sm sm:p-4 md:mb-8">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] [-webkit-overflow-scrolling:touch]">
+        <span class="mr-1 hidden shrink-0 text-[0.78rem] font-bold uppercase tracking-wider text-slate-400 sm:inline">Filter:</span>
+        <a href="/berita/"
+           class="berita-tag-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.78rem] font-bold transition-all duration-200 border border-emerald-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#14532d] sm:px-4 sm:py-2 sm:text-[0.82rem]"
+           data-tag-filter="all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25a2.25 2.25 0 01-2.25-2.25v-2.25z"/></svg>
+          Semua
+        </a>
+        {{#get "tags" limit="12" filter="visibility:public+slug:-[akreditasi-prodi,akreditasi-institusi,prestasi]"}}
+          {{#foreach tags}}
+            <a href="{{url}}"
+               class="berita-tag-btn inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-[0.78rem] font-bold transition-all duration-200 border border-emerald-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#14532d] sm:px-4 sm:py-2 sm:text-[0.82rem]"
+               data-tag-filter="{{slug}}">
+              {{name}}
+            </a>
+          {{/foreach}}
+        {{/get}}
+      </div>
+    </div>
+
+    {{#get "posts" limit="1" filter="featured:true+tag:-[galeri,kalender-akademik,akreditasi-prodi,akreditasi-institusi,prestasi]" include="tags,authors"}}
+      {{#foreach posts}}
+        <article data-reveal class="group mb-6 overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm hover:shadow-soft opacity-0 translate-y-6 transition-all duration-700 ease-out md:mb-8">
+          <div class="flex flex-col sm:flex-row">
+            {{#if feature_image}}
+              <a href="{{url}}" class="relative block overflow-hidden sm:w-[50%] md:w-[55%]">
+                <img src="{{img_url feature_image size="l"}}" alt="{{title}}" loading="eager"
+                     class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:h-full sm:min-h-[260px] md:min-h-[320px]">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent sm:bg-gradient-to-r"></div>
+                <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2.5 py-0.5 text-[0.68rem] font-extrabold tracking-wide text-white shadow-lg sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[0.72rem]">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                  FEATURED
+                </span>
+              </a>
+            {{/if}}
+            <div class="flex flex-1 flex-col justify-center gap-2 p-4 sm:gap-3 sm:p-6 md:p-8">
+              {{#if primary_tag}}
+                <a href="{{primary_tag.url}}" class="inline-flex self-start rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.72rem] font-bold text-[#14532d] transition hover:bg-emerald-100 sm:px-3 sm:py-1 sm:text-[0.74rem]">{{primary_tag.name}}</a>
+              {{/if}}
+              <h2 class="text-lg font-extrabold leading-tight text-[#1a2a22] sm:text-xl md:text-[1.65rem]">
+                <a href="{{url}}" class="transition-colors duration-200 hover:text-[#14532d]">{{title}}</a>
+              </h2>
+              <p class="line-clamp-2 text-[0.85rem] leading-relaxed text-slate-600 sm:line-clamp-3 sm:text-[0.95rem]">{{excerpt words="35"}}</p>
+              <div class="mt-1 flex items-center gap-2 border-t border-emerald-50 pt-2 sm:mt-2 sm:gap-3 sm:pt-3">
+                {{#foreach authors limit="1"}}
+                  <div class="flex items-center gap-1.5 sm:gap-2">
+                    {{#if profile_image}}
+                      <img src="{{img_url profile_image size="xs"}}" alt="{{name}}" class="h-6 w-6 rounded-full object-cover ring-2 ring-emerald-100 sm:h-8 sm:w-8">
+                    {{else}}
+                      <div class="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-[0.65rem] font-bold text-white sm:h-8 sm:w-8 sm:text-[0.8rem]">{{name.[0]}}</div>
+                    {{/if}}
+                    <span class="text-[0.78rem] font-bold text-[#244634] sm:text-[0.85rem]">{{name}}</span>
+                  </div>
+                {{/foreach}}
+                <span class="text-[0.7rem] text-slate-300 sm:text-[0.8rem]">|</span>
+                <time class="text-[0.75rem] text-slate-500 sm:text-[0.85rem]" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+              </div>
+              <a href="{{url}}" class="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-[#14532d] px-4 py-2 text-[0.78rem] font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:mt-3 sm:text-[0.82rem]">
+                Baca Selengkapnya
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      {{/foreach}}
+    {{/get}}
+
+    <div class="mb-5 flex items-center justify-between md:mb-6">
+      <h2 class="flex items-center gap-2 text-lg font-extrabold text-[#1a2a22] sm:text-xl">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#14532d]" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
+        </span>
+        Berita Terbaru
+      </h2>
+      <span class="rounded-full bg-emerald-50 px-3 py-1 text-[0.72rem] font-bold text-[#14532d] sm:text-[0.78rem]" id="beritaPostCount"></span>
+    </div>
+
+    {{#get "posts" limit="100" filter="tag:-[galeri,kalender-akademik,akreditasi-prodi,akreditasi-institusi,prestasi]" include="tags,authors"}}
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5" id="beritaGrid">
+        {{#foreach posts}}
+          <article data-reveal data-berita-card class="group flex flex-col overflow-hidden rounded-xl border border-[#dbe9df] bg-white shadow-sm hover:-translate-y-1 hover:shadow-soft sm:rounded-2xl opacity-0 translate-y-6 transition-all duration-700 ease-out"
+                   style="display:none;">
+            {{#if feature_image}}
+              <a href="{{url}}" class="relative block overflow-hidden">
+                <img src="{{img_url feature_image size="m"}}" alt="{{title}}" loading="lazy"
+                     class="aspect-[16/10] w-full object-cover transition-transform duration-[450ms] ease-out group-hover:scale-105">
+                {{#if featured}}
+                  <span class="absolute right-2 top-2 inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 py-0.5 text-[0.6rem] font-extrabold tracking-wide text-white shadow-md sm:right-3 sm:top-3 sm:px-2.5 sm:text-[0.68rem]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                    <span class="hidden sm:inline">Featured</span>
+                  </span>
+                {{/if}}
+              </a>
+            {{/if}}
+
+            <div class="flex flex-1 flex-col gap-1.5 p-3 sm:gap-2.5 sm:p-4 md:p-5">
+              {{#if primary_tag}}
+                <a href="{{primary_tag.url}}"
+                   class="inline-flex self-start rounded-full bg-[#e6f2ea] px-2 py-0.5 text-[0.62rem] font-bold text-[#14532d] transition hover:bg-[#d0e8d6] sm:px-2.5 sm:text-[0.72rem]">
+                  {{primary_tag.name}}
+                </a>
+              {{/if}}
+
+              <h3 class="line-clamp-2 text-[0.82rem] font-bold leading-snug text-[#1a2a22] sm:text-[0.95rem] md:text-[1.05rem]">
+                <a href="{{url}}" class="transition-colors duration-200 hover:text-[#14532d]">{{title}}</a>
+              </h3>
+
+              <p class="hidden flex-1 text-[0.82rem] leading-relaxed text-slate-500 line-clamp-2 sm:block sm:text-[0.88rem]">{{excerpt words="14"}}</p>
+
+              <div class="mt-auto flex items-center gap-2 border-t border-[#e8f0eb] pt-2 sm:justify-between sm:gap-3 sm:pt-3">
+                <div class="hidden min-w-0 items-center gap-1.5 sm:inline-flex sm:gap-2">
+                  {{#foreach authors limit="1"}}
+                    {{#if profile_image}}
+                      <img src="{{img_url profile_image size="xs"}}" alt="{{name}}" class="h-5 w-5 shrink-0 rounded-full object-cover sm:h-6 sm:w-6">
+                    {{else}}
+                      <div class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-[0.55rem] font-extrabold text-white sm:h-6 sm:w-6 sm:text-[0.65rem]">{{name.[0]}}</div>
+                    {{/if}}
+                    <span class="truncate text-[0.75rem] font-semibold text-[#2d4a3a] sm:text-[0.82rem]">{{name}}</span>
+                  {{/foreach}}
+                </div>
+                <time class="shrink-0 text-[0.68rem] text-slate-400 sm:text-[0.78rem]" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+              </div>
+            </div>
+          </article>
+        {{/foreach}}
+      </div>
+
+      <script>
+        (function() {
+          var el = document.getElementById('beritaPostCount');
+          if (el) el.textContent = '{{posts.length}} artikel';
+        })();
+      </script>
+    {{/get}}
+
+    <div class="mt-8 flex flex-col items-center gap-3 sm:mt-10" id="beritaLoadMoreWrap">
+      <button type="button" id="beritaLoadMore"
+              class="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-emerald-200 bg-white px-5 py-2.5 text-[0.85rem] font-bold text-[#14532d] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50 hover:shadow-md sm:w-auto sm:px-8 sm:py-3 sm:text-[0.9rem]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
+        Muat 6 Berita Lagi
+      </button>
+      <button type="button" id="beritaShowAll"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2 text-[0.82rem] font-semibold text-slate-500 transition-all duration-200 hover:text-[#14532d] sm:w-auto sm:px-6 sm:text-[0.85rem]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25a2.25 2.25 0 01-2.25-2.25v-2.25z"/></svg>
+        Tampilkan Semua Berita
+      </button>
+    </div>
+
+    {{#get "posts" limit="100" filter="featured:true+tag:-[galeri,kalender-akademik,akreditasi-prodi,akreditasi-institusi,prestasi]"}}
+      <script>(function(){var e=document.getElementById('featuredCount');if(e)e.textContent='{{posts.length}}';})();</script>
+    {{/get}}
+    {{#get "tags" limit="100" filter="visibility:public+slug:-[akreditasi-prodi,akreditasi-institusi,prestasi]"}}
+      <script>(function(){var e=document.getElementById('tagCount');if(e)e.textContent='{{tags.length}}';})();</script>
+    {{/get}}
+    {{#get "authors" limit="100"}}
+      <script>(function(){var e=document.getElementById('authorCount');if(e)e.textContent='{{authors.length}}';})();</script>
+    {{/get}}
+
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var btns = document.querySelectorAll('.berita-tag-btn');
+  var path = window.location.pathname.replace(/\/+$/, '');
+  var isRoot = path === '/berita' || path === '';
+  btns.forEach(function(btn) {
+    var filter = btn.getAttribute('data-tag-filter');
+    var href = btn.getAttribute('href').replace(/\/+$/, '');
+    var isActive = (filter === 'all' && isRoot) || (filter !== 'all' && path === href);
+    if (isActive) {
+      btn.classList.remove('border', 'border-emerald-200', 'bg-white', 'text-slate-600');
+      btn.classList.add('bg-[#14532d]', 'text-white', 'shadow-md', 'shadow-emerald-900/20', 'border-transparent');
+    }
+  });
+
+  var cards = document.querySelectorAll('[data-berita-card]');
+  var loadMoreBtn = document.getElementById('beritaLoadMore');
+  var showAllBtn = document.getElementById('beritaShowAll');
+  var loadMoreWrap = document.getElementById('beritaLoadMoreWrap');
+  var currentVisible = 12;
+  var batchSize = 6;
+  var total = cards.length;
+
+  function updateVisibility() {
+    cards.forEach(function(card, i) {
+      if (i < currentVisible) {
+        card.style.display = '';
+        if (card.classList.contains('opacity-0')) {
+          setTimeout(function() {
+            card.classList.remove('opacity-0', 'translate-y-6');
+          }, Math.min(i, 6) * 80);
+        }
+      }
+    });
+
+    if (currentVisible >= total) {
+      loadMoreWrap.style.display = 'none';
+    } else {
+      var remaining = total - currentVisible;
+      loadMoreBtn.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>' +
+        'Muat ' + Math.min(batchSize, remaining) + ' Berita Lagi';
+    }
+  }
+
+  if (total <= 12 && loadMoreWrap) {
+    loadMoreWrap.style.display = 'none';
+  }
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', function() {
+      currentVisible += batchSize;
+      updateVisibility();
+    });
+  }
+
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function() {
+      currentVisible = total;
+      updateVisibility();
+    });
+  }
+
+  updateVisibility();
+})();
+</script>

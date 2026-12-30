@@ -1,0 +1,70 @@
+<article
+  data-reveal
+  data-news-card
+  class="flex min-w-0 shrink-0 basis-full snap-start flex-col overflow-hidden rounded-2xl border border-[#dbe9df] bg-white transition-transform duration-300 ease-[cubic-bezier(.22,.61,.36,1)] min-[641px]:basis-[calc((100%-1rem)/2)] min-[1025px]:basis-[calc((100%-2rem)/3)] opacity-0 translate-y-6"
+>
+  {{#if feature_image}}
+    <a href="{{url}}" class="group relative block overflow-hidden">
+      <img
+        src="{{img_url feature_image size="m"}}"
+        alt="{{title}}"
+        loading="lazy"
+        class="block aspect-[16/9] w-full object-cover transition-transform duration-[450ms] ease-out group-hover:scale-105"
+      />
+      {{#if featured}}
+        <span
+          class="absolute right-3 top-3 rounded-full bg-[linear-gradient(135deg,#f59e0b_0%,#ef4444_100%)] px-[0.55rem] py-[0.25rem] text-[0.7rem] font-extrabold tracking-[0.04em] text-white"
+        >Featured</span>
+      {{/if}}
+    </a>
+  {{/if}}
+
+  <div class="flex flex-1 flex-col gap-[0.55rem] p-4">
+    {{#if primary_tag}}
+      <a
+        href="{{primary_tag.url}}"
+        class="inline-flex self-start rounded-full bg-[#e6f2e8] px-[0.5rem] py-[0.2rem] text-[0.72rem] font-bold text-[#13653f]"
+      >{{primary_tag.name}}</a>
+    {{/if}}
+
+    <h3 class="m-0 text-[1.1rem] font-bold leading-[1.35] text-[#163b28]">
+      <a
+        href="{{url}}"
+        class="transition-colors duration-200 hover:text-[#13653f]"
+      >{{title}}</a>
+    </h3>
+
+    <p class="m-0 flex-1 text-[0.94rem] leading-[1.58] text-[#4e6357]">{{excerpt
+        words="20"
+      }}</p>
+
+    <div
+      class="flex items-center justify-between gap-3 border-t border-[#e3eee7] pt-[0.7rem]"
+    >
+      <div class="inline-flex min-w-0 items-center gap-[0.45rem]">
+        {{#foreach authors limit="1"}}
+          {{#if profile_image}}
+            <img
+              src="{{img_url profile_image size="xs"}}"
+              alt="{{name}}"
+              class="h-7 w-7 shrink-0 rounded-full object-cover"
+            />
+          {{else}}
+            <div
+              class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#a855f7_0%,#ec4899_100%)] text-[0.78rem] font-extrabold text-white"
+            >
+              {{name.[0]}}</div>
+          {{/if}}
+          <span
+            class="truncate text-[0.9rem] font-bold text-[#244634]"
+          >{{name}}</span>
+        {{/foreach}}
+      </div>
+
+      <time
+        class="whitespace-nowrap text-[0.86rem] text-[#5d7668]"
+        datetime="{{date format="YYYY-MM-DD"}}"
+      >{{date format="D MMM YYYY"}}</time>
+    </div>
+  </div>
+</article>

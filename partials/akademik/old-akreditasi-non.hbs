@@ -1,0 +1,394 @@
+<section class="w-full bg-nu-bg py-16 lg:py-24 font-body relative overflow-hidden">
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-nu-primary/[0.03] blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-nu-accent/[0.04] blur-3xl pointer-events-none"></div>
+
+    <div class="container mx-auto px-4 max-w-7xl relative z-10">
+
+        <!-- Akreditasi Institusi (Hero Card) -->
+        <div class="mb-24 reveal-akreditasi" style="transition-delay: 100ms;">
+            <div class="bg-white rounded-[2rem] p-8 lg:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100 flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
+                <!-- Inner background decoration -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-nu-bg to-white rounded-bl-full -z-10"></div>
+                
+                <div class="w-full lg:w-1/2 space-y-6 lg:pr-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-nu-accent/10 text-nu-accent font-bold text-xs uppercase tracking-widest rounded-full">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        Tersertifikasi Nasional
+                    </div>
+                    
+                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-nu-text leading-tight">Akreditasi Institusi <br>Universitas Nasional</h3>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Universitas Nasional telah diakui kualitasnya secara nasional dengan mengantongi predikat jaminan mutu akademik yang membanggakan. Hal ini menjadi komitmen kami dalam menyelenggarakan pendidikan berstandar tinggi.
+                    </p>
+                    
+                    <!-- Nilai Akreditasi Badge -->
+                    <div class="inline-flex items-center bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-5 shadow-sm mt-4">
+                        <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-nu-primary to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-nu-primary/30 mr-5">
+                            <span class="text-4xl md:text-5xl font-black text-white">A</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Badan Akreditasi</p>
+                            <h4 class="text-xl font-bold text-nu-dark">BAN-PT (Unggul)</h4>
+                            <p class="text-sm text-gray-500">Berlaku untuk seluruh operasional institusi kampus.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sertifikat Image -->
+                <div class="w-full lg:w-1/2 relative group perspective-1000">
+                    <!-- Decor behind image -->
+                    <div class="absolute inset-0 bg-nu-primary/10 transform rotate-3 rounded-2xl -z-10 transition-transform duration-500 group-hover:rotate-6"></div>
+                    <div class="absolute inset-0 bg-nu-accent/10 transform -rotate-2 rounded-2xl -z-20 transition-transform duration-500 group-hover:-rotate-4"></div>
+                    
+                    <button type="button" id="open-akreditasi-image" aria-label="Lihat sertifikat akreditasi ukuran penuh" class="relative w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] cursor-zoom-in">
+                        <!-- Dark overlay on hover with view icon -->
+                        <div class="absolute inset-0 bg-nu-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 backdrop-blur-[2px]">
+                            <div class="bg-white/20 p-4 rounded-full backdrop-blur-md border border-white/40">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </div>
+                        </div>
+                        <img src="{{asset 'assets\images\akademik\akreditasi\institusi/unas.png'}}" alt="Sertifikat Akreditasi Institusi Universitas Nasional" class="w-full h-auto object-contain relative z-0">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Sertifikat -->
+<div id="akreditasi-image-modal" class="fixed inset-0 z-[120] hidden bg-black/85 p-4 sm:p-8">
+    <button type="button" id="close-akreditasi-image" aria-label="Tutup pratinjau sertifikat" class="absolute right-4 top-4 sm:right-6 sm:top-6 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>
+    </button>
+
+    <div class="flex h-full w-full items-center justify-center">
+        <img id="akreditasi-modal-image" src="{{asset 'assets\images\akademik\akreditasi\institusi/unas.png'}}" alt="Sertifikat Akreditasi Institusi Universitas Nasional ukuran penuh" class="max-h-[92vh] max-w-[96vw] h-auto w-auto rounded-xl border border-white/20 object-contain shadow-2xl">
+    </div>
+</div>
+
+<style>
+    .akreditasi-preview-frame {
+        position: relative;
+        display: inline-block;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        cursor: zoom-in;
+    }
+
+    .akreditasi-preview-image {
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .akreditasi-preview-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(13, 33, 22, 0.6);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+    }
+
+    .akreditasi-preview-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: all 0.25s ease;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .akreditasi-preview-overlay-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(2px);
+        color: #fff;
+    }
+
+    .akreditasi-preview-frame:hover::after,
+    .akreditasi-preview-frame:focus-within::after {
+        opacity: 1;
+    }
+
+    .akreditasi-preview-frame:hover .akreditasi-preview-overlay,
+    .akreditasi-preview-frame:focus-within .akreditasi-preview-overlay {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .akreditasi-preview-frame:hover .akreditasi-preview-image,
+    .akreditasi-preview-frame:focus-within .akreditasi-preview-image {
+        transform: scale(1.03);
+    }
+</style>
+
+<!-- Akreditasi Program Studi & Profesi Section -->
+<section class="w-full pb-16 lg:pb-24 font-body relative overflow-hidden" id="akreditasi-prodi">
+
+    <div class="container mx-auto px-4 max-w-7xl relative z-10">
+        
+        <!-- Section Title -->
+        <div class="text-center mb-12 reveal-akreditasi">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-nu-accent/10 text-nu-accent font-bold text-xs uppercase tracking-widest rounded-full mb-4">
+                Program Studi & Profesi
+            </div>
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-nu-dark mb-4">Akreditasi Program Studi</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Peringkat akreditasi Badan Akreditasi Nasional Perguruan Tinggi (BAN-PT) & Lembaga Akreditasi Mandiri untuk seluruh jenjang pendidikan di lingkungan Universitas Nasional.</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10 reveal-akreditasi transition-delay-200">
+            <button class="akr-tab-btn active px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-nu-primary text-white shadow-md shadow-nu-primary/30" data-akr-target="akr-fisip">FISIP</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-hukum">FH</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-fbs">FBS</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-feb">FEB</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-fts">FTS</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-fbp">FBP</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-ftki">FTKI</button>
+            <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-akr-target="akr-fik">FIKES</button>
+        </div>
+
+        <!-- Tab Contents Wrapper -->
+        <div class="relative reveal-akreditasi transition-delay-300">
+            {{> akademik/fakultas-akreditasi-non/fisip}}
+            {{> akademik/fakultas-akreditasi-non/hukum}}
+            {{> akademik/fakultas-akreditasi-non/fbs}}
+            {{> akademik/fakultas-akreditasi-non/feb}}
+            {{> akademik/fakultas-akreditasi-non/fts}}
+            {{> akademik/fakultas-akreditasi-non/fbp}}
+            {{> akademik/fakultas-akreditasi-non/ftki}}
+            {{> akademik/fakultas-akreditasi-non/fik}}
+        </div>
+    </div>
+</section>
+
+<!-- Scripts -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // --- Scroll Reveal ---
+        const revealElements = document.querySelectorAll(".reveal-akreditasi");
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        if (prefersReducedMotion) {
+            revealElements.forEach(el => {
+                el.classList.remove("opacity-0", "translate-y-8", "translate-y-12");
+            });
+        } else {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add("!opacity-100", "!translate-y-0");
+                        }, 50);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px"
+            });
+
+            revealElements.forEach((el) => {
+                el.classList.add("opacity-0", "translate-y-12", "transition-all", "duration-700", "ease-out");
+                revealObserver.observe(el);
+            });
+        }
+
+        // --- Certificate Lightbox ---
+        const openAkreditasiImageBtn = document.getElementById('open-akreditasi-image');
+        const akreditasiImageModal = document.getElementById('akreditasi-image-modal');
+        const closeAkreditasiImageBtn = document.getElementById('close-akreditasi-image');
+        const akreditasiModalImage = document.getElementById('akreditasi-modal-image');
+        const heroAkreditasiImage = openAkreditasiImageBtn ? openAkreditasiImageBtn.querySelector('img') : null;
+        const akreditasiProdiSection = document.getElementById('akreditasi-prodi');
+
+        if (akreditasiImageModal && closeAkreditasiImageBtn && akreditasiModalImage) {
+            const openImageModal = (imageSrc, imageAlt) => {
+                if (imageSrc) {
+                    akreditasiModalImage.src = imageSrc;
+                }
+                akreditasiModalImage.alt = imageAlt ? imageAlt + ' ukuran penuh' : 'Sertifikat ukuran penuh';
+                akreditasiImageModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            };
+
+            const closeImageModal = () => {
+                akreditasiImageModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            };
+
+            if (openAkreditasiImageBtn && heroAkreditasiImage) {
+                openAkreditasiImageBtn.addEventListener('click', () => {
+                    openImageModal(heroAkreditasiImage.src, heroAkreditasiImage.alt);
+                });
+            }
+
+            if (akreditasiProdiSection) {
+                const prodiCertificatePreviews = akreditasiProdiSection.querySelectorAll("img[alt*='Sertifikat']");
+
+                prodiCertificatePreviews.forEach((previewImage) => {
+                    if (!previewImage.closest('.akreditasi-preview-frame')) {
+                        const previewFrame = document.createElement('div');
+                        previewFrame.className = 'akreditasi-preview-frame';
+
+                        const overlay = document.createElement('span');
+                        overlay.className = 'akreditasi-preview-overlay';
+                        overlay.setAttribute('aria-hidden', 'true');
+                        overlay.innerHTML = '<span class="akreditasi-preview-overlay-icon"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg></span>';
+
+                        previewImage.parentNode.insertBefore(previewFrame, previewImage);
+                        previewFrame.appendChild(previewImage);
+                        previewFrame.appendChild(overlay);
+                    }
+
+                    previewImage.classList.add('cursor-zoom-in');
+                    previewImage.classList.add('akreditasi-preview-image');
+                    previewImage.setAttribute('role', 'button');
+                    previewImage.setAttribute('tabindex', '0');
+                    previewImage.setAttribute('title', 'Klik untuk lihat ukuran penuh');
+
+                    const openFromPreview = () => {
+                        openImageModal(previewImage.src, previewImage.alt || 'Sertifikat akreditasi');
+                    };
+
+                    previewImage.addEventListener('click', openFromPreview);
+                    previewImage.addEventListener('keydown', (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            openFromPreview();
+                        }
+                    });
+                });
+            }
+
+            closeAkreditasiImageBtn.addEventListener('click', closeImageModal);
+
+            akreditasiImageModal.addEventListener('click', (event) => {
+                if (event.target === akreditasiImageModal) {
+                    closeImageModal();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !akreditasiImageModal.classList.contains('hidden')) {
+                    closeImageModal();
+                }
+            });
+        }
+
+        // --- Tab Logic ---
+        const tabBtns = document.querySelectorAll('.akr-tab-btn');
+        const tabContents = document.querySelectorAll('.akr-tab-content');
+        let isAnimating = false;
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.classList.contains('active') || isAnimating) return;
+                
+                const targetId = btn.getAttribute('data-akr-target');
+                const targetContent = document.getElementById(targetId);
+                const currentContent = document.querySelector('.akr-tab-content:not(.hidden)');
+                
+                if (!targetContent) return;
+                
+                isAnimating = true;
+
+                // Update styling of buttons
+                tabBtns.forEach(b => {
+                    b.classList.remove('bg-nu-primary', 'text-white', 'shadow-md', 'shadow-nu-primary/30', 'active');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                btn.classList.add('bg-nu-primary', 'text-white', 'shadow-md', 'shadow-nu-primary/30', 'active');
+                btn.classList.remove('bg-gray-100', 'text-gray-600');
+
+                // Fade out current
+                if (currentContent) {
+                    currentContent.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                    currentContent.style.opacity = '0';
+                    currentContent.style.transform = 'translateY(-10px)';
+                    
+                    setTimeout(() => {
+                        currentContent.classList.add('hidden');
+                        currentContent.style.transform = '';
+                        showNext();
+                    }, 300);
+                } else {
+                    showNext();
+                }
+
+                function showNext() {
+                    targetContent.classList.remove('hidden');
+                    targetContent.style.opacity = '0';
+                    targetContent.style.transform = 'translateY(15px)';
+                    targetContent.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    
+                    // Force reflow
+                    void targetContent.offsetWidth;
+                    
+                    targetContent.style.opacity = '1';
+                    targetContent.style.transform = 'translateY(0)';
+                    
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 400);
+                }
+            });
+        });
+    });
+
+    // --- Animated Detail Toggle Logic ---
+    window.toggleDetail = function(groupClass) {
+        // Find both the history rows and the image row matching the shared grouping class
+        const rows = document.querySelectorAll('.tr-' + groupClass);
+        const divs = document.querySelectorAll('.div-' + groupClass);
+        const icon = document.getElementById('icon-' + groupClass);
+        
+        let isHidden = false;
+        if (rows.length > 0) {
+            isHidden = rows[0].classList.contains('hidden');
+        }
+
+        if (isHidden) {
+            // OPEN
+            rows.forEach(row => row.classList.remove('hidden'));
+            
+            // Frame delay for height animation to trigger smoothly
+            setTimeout(() => {
+                divs.forEach(div => {
+                    // Removing height constrictions to animate open
+                    div.classList.remove('max-h-0', 'opacity-0', 'border-gray-100/0');
+                    div.classList.add('max-h-[500px]', 'opacity-100', 'border-gray-100'); 
+                });
+            }, 10);
+
+            if (icon) icon.classList.add('rotate-180');
+        } else {
+            // CLOSE
+            divs.forEach(div => {
+                div.classList.remove('max-h-[500px]', 'opacity-100', 'border-gray-100');
+                div.classList.add('max-h-0', 'opacity-0', 'border-gray-100/0');
+            });
+
+            if (icon) icon.classList.remove('rotate-180');
+            
+            // Wait for CSS transition (500ms) before hiding tr completely
+            setTimeout(() => {
+                rows.forEach(row => row.classList.add('hidden'));
+            }, 500); 
+        }
+    };
+</script>

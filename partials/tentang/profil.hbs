@@ -1,0 +1,399 @@
+<section class="relative py-16 md:py-24 overflow-hidden">
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full max-w-[1400px]">
+    
+    <!-- Section Header -->
+    <div class="text-center mb-12 md:mb-16">
+      <h3 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+        Lambang Universitas Nasional
+      </h3>
+      <p class="text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed">
+        Lambang berupa Tugu Proklamasi Kemerdekaan Indonesia 1945, dengan bintang segilima diatasnya yang dilingkari oleh pita merah putih dan diatas perisai berwarna hijau.
+      </p>
+    </div>
+
+    <div class="hidden lg:flex relative w-full h-[650px] xl:h-[750px] items-center justify-center mb-10 z-20">
+      
+      <div class="relative w-80 h-80 xl:w-96 xl:h-96 z-20">
+        <div class="absolute inset-0 bg-white rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-8 border-slate-100 z-10"></div>
+        <img src="{{asset 'images/tentang-unas/profil/unas.png'}}" alt="Lambang Universitas Nasional" class="w-full h-full object-contain relative z-20 p-8 drop-shadow-2xl">
+
+        <!-- 1. Bintang Segilima-->
+        <div class="absolute top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-amber-500 rounded-full z-40 group cursor-pointer">
+          <div class="absolute inset-0 bg-amber-500 rounded-full animate-ping opacity-75"></div>
+          <div class="absolute bottom-1/2 right-1/2 w-[180px] xl:w-[250px] h-[100px] border-t-2 border-r-2 border-dashed border-amber-500 rounded-tr-[2rem] opacity-60 group-hover:opacity-100 group-hover:border-solid transition-all duration-300 pointer-events-none"></div>
+          <div class="absolute bottom-1/2 right-1/2 mr-[160px] xl:mr-[230px] mb-[80px] w-72 bg-slate-50/95 backdrop-blur-xl rounded-2xl p-5 shadow-2xl border border-amber-300/80 ring-1 ring-slate-200/70 transition-all duration-300 hover:scale-105 pointer-events-auto text-left shadow-amber-500/10 group-hover:-translate-y-2 group-hover:shadow-amber-500/30">
+            <div class="flex items-center">
+              <h5 class="font-bold text-slate-900 text-lg">Bintang Segilima</h5>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan asas Pancasila dan Undang-Undang Dasar 1945.</p>
+          </div>
+        </div>
+
+        <!-- 2. Pita Merah Putih-->
+        <div class="absolute top-[60%] left-[35%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-red-600 rounded-full z-40 group cursor-pointer">
+          <div class="absolute inset-0 bg-red-600 rounded-full animate-ping opacity-75"></div>
+          <div class="absolute top-1/2 right-1/2 w-[220px] xl:w-[280px] h-[120px] border-b-2 border-r-2 border-dashed border-red-500 rounded-br-[2rem] opacity-60 group-hover:opacity-100 group-hover:border-solid transition-all duration-300 pointer-events-none"></div>
+          <div class="absolute top-1/2 right-1/2 mr-[130px] xl:mr-[260px] mt-[100px] w-72 bg-slate-50/95 backdrop-blur-xl rounded-2xl p-5 shadow-2xl border border-red-300/80 ring-1 ring-slate-200/70 transition-all duration-300 hover:scale-105 pointer-events-auto text-left shadow-red-500/10 group-hover:-translate-y-2 group-hover:shadow-red-500/30">
+            <div class="flex items-center">
+              <h5 class="font-bold text-slate-900 text-lg">Pita Merah Putih</h5>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan bendera Nasional.</p>
+          </div>
+        </div>
+
+        <!-- 3. Tugu Proklamasi-->
+        <div class="absolute top-[45%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-green-600 rounded-full z-40 group cursor-pointer">
+          <div class="absolute inset-0 bg-green-600 rounded-full animate-ping opacity-75"></div>
+          <div class="absolute bottom-1/2 left-1/2 w-[220px] xl:w-[280px] h-[80px] border-t-2 border-l-2 border-dashed border-green-500 rounded-tl-[2rem] opacity-60 group-hover:opacity-100 group-hover:border-solid transition-all duration-300 pointer-events-none"></div>
+          <div class="absolute bottom-1/2 left-1/2 ml-[200px] xl:ml-[260px] mb-[60px] w-72 bg-slate-50/95 backdrop-blur-xl rounded-2xl p-5 shadow-2xl border border-green-300/80 ring-1 ring-slate-200/70 transition-all duration-300 hover:scale-105 pointer-events-auto text-left shadow-green-500/10 group-hover:-translate-y-2 group-hover:shadow-green-500/30">
+            <div class="flex items-center">
+              <h5 class="font-bold text-slate-900 text-lg">Tugu Proklamasi</h5>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan puncak perjuangan bangsa Indonesia</p>
+          </div>
+        </div>
+
+        <!-- 4. Perisai-->
+        <div class="absolute top-[75%] left-[70%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-teal-600 rounded-full z-40 group cursor-pointer">
+          <div class="absolute inset-0 bg-teal-600 rounded-full animate-ping opacity-75"></div>
+          <div class="absolute top-1/2 left-1/2 w-[160px] xl:w-[220px] h-0 border-b-2 border-dashed border-teal-500 opacity-60 group-hover:opacity-100 group-hover:border-solid transition-all duration-300 pointer-events-none"></div>
+          <div class="absolute top-1/2 left-1/2 ml-[140px] xl:ml-[220px] -mt-[40px] w-72 bg-slate-50/95 backdrop-blur-xl rounded-2xl p-5 shadow-2xl border border-teal-300/80 ring-1 ring-slate-200/70 transition-all duration-300 hover:scale-105 pointer-events-auto text-left shadow-teal-500/10 group-hover:-translate-y-2 group-hover:shadow-teal-500/30 z-50">
+            <div class="flex items-center">
+              <h5 class="font-bold text-slate-900 text-lg">Perisai</h5>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan benteng, untuk memberikan kesempatan belajar kepada pemuda-pemuda Republik yang tidak mau masuk ke sekolah-sekolah Belanda pada waktu revolusi phisik.</p>
+          </div>
+        </div>
+
+        <!-- 5. Dasar Hijau-->
+        <div class="absolute top-[25%] left-[30%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-emerald-600 rounded-full z-40 group cursor-pointer">
+          <div class="absolute inset-0 bg-emerald-600 rounded-full animate-ping opacity-75"></div>
+          <div class="absolute top-1/2 right-1/2 w-[160px] xl:w-[220px] h-0 border-b-2 border-dashed border-emerald-500 opacity-60 group-hover:opacity-100 group-hover:border-solid transition-all duration-300 pointer-events-none"></div>
+          <div class="absolute top-1/2 right-1/2 mr-[140px] xl:mr-[220px] -mt-[40px] w-72 bg-slate-50/95 backdrop-blur-xl rounded-2xl p-5 shadow-2xl border border-emerald-300/80 ring-1 ring-slate-200/70 transition-all duration-300 hover:scale-105 pointer-events-auto text-left shadow-emerald-500/10 group-hover:-translate-y-2 group-hover:shadow-emerald-500/30">
+            <div class="flex items-center">
+              <h5 class="font-bold text-slate-900 text-lg">Dasar Hijau</h5>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan perkembangan ilmu sepanjang zaman dan masa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{!-- Mobile View --}}
+    <div class="lg:hidden mx-auto max-w-2xl bg-slate-50/95 backdrop-blur-xl border border-slate-200 shadow-xl rounded-[2rem] p-6 md:p-10 mb-8">
+      <div class="flex justify-center mb-10">
+        <div class="relative p-6 bg-white rounded-full shadow-lg border border-slate-200 w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center transform hover:scale-105 transition-all duration-300">
+          <img src="{{asset 'images/tentang-unas/profil/unas.png'}}" alt="Lambang Universitas Nasional" class="w-full h-full object-contain drop-shadow-md">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 text-left">
+        
+        <!-- Bintang -->
+        <div class="bg-white rounded-2xl p-4 flex items-start gap-4 border border-slate-200 shadow-sm">
+          <div>
+            <h5 class="font-bold text-slate-900 mb-1">Bintang Segilima</h5>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan asas Pancasila dan Undang-Undang Dasar 1945.</p>
+          </div>
+        </div>
+
+        <!-- Pita -->
+        <div class="bg-white rounded-2xl p-4 flex items-start gap-4 border border-slate-200 shadow-sm">
+          <div>
+            <h5 class="font-bold text-slate-900 mb-1">Pita Merah Putih</h5>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan bendera Nasional.</p>
+          </div>
+        </div>
+
+        <!-- Tugu -->
+        <div class="bg-white rounded-2xl p-4 flex items-start gap-4 border border-slate-200 shadow-sm">
+          <div>
+            <h5 class="font-bold text-slate-900 mb-1">Tugu Proklamasi</h5>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan puncak perjuangan bangsa Indonesia.</p>
+          </div>
+        </div>
+
+        <!-- Dasar Hijau-->
+        <div class="bg-white rounded-2xl p-4 flex items-start gap-4 border border-slate-200 shadow-sm">
+          <div>
+            <h5 class="font-bold text-slate-900 mb-1">Dasar Hijau</h5>
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan perkembangan ilmu sepanjang zaman dan masa.</p>
+          </div>
+        </div>
+
+        <!-- Perisai-->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-5 border border-slate-200 shadow-sm col-span-2">
+          <div class="sm:w-1/3 flex-shrink-0">
+            <h5 class="font-bold text-slate-900 text-base sm:text-lg">Perisai</h5>
+          </div>
+          <div class="sm:w-2/3 border-t sm:border-t-0 sm:border-l border-slate-100 pt-2 sm:pt-0 sm:pl-5">
+            <p class="text-sm text-slate-700 leading-relaxed">Melambangkan benteng, untuk memberikan kesempatan belajar kepada pemuda-pemuda Republik yang tidak mau masuk ke sekolah-sekolah Belanda pada waktu revolusi phisik.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{{!-- WAWASAN ALMAMATER SECTION --}}
+<section class="relative pt-16 pb-16 md:pb-24 md:pt-0">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full max-w-[1400px]">
+
+    <div class="mb-8 text-center lg:hidden">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+        Wawasan Almamater
+      </h2>
+    </div>
+    
+    <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20">
+      
+      <div class="w-full lg:w-5/12 lg:sticky lg:top-32 flex justify-center">
+        <div class="relative w-full max-w-sm xl:max-w-md group">
+          <div class="absolute inset-x-0 bottom-0 top-12 bg-slate-100 rounded-[2.5rem] transform translate-x-4 lg:translate-x-6 rotate-2 transition-transform duration-500 group-hover:rotate-3 shadow-inner z-0"></div>
+          <div class="absolute inset-x-0 bottom-0 top-12 bg-green-500/10 rounded-[2.5rem] transform -translate-x-4 lg:-translate-x-6 -rotate-2 transition-transform duration-500 group-hover:-rotate-3 shadow-inner z-0"></div>
+          
+          <div class="relative bg-white ring-1 ring-slate-200 shadow-2xl rounded-[2.5rem] p-3 md:p-4 z-10 transform transition duration-500 hover:-translate-y-2">
+            <div class="rounded-[2rem] overflow-hidden bg-slate-50 relative aspect-[3/4] lg:aspect-[4/5] shadow-inner">
+              <img src="{{asset 'images/tentang-unas/profil/almameter.png'}}" alt="Wawasan Almamater" class="w-full h-full object-cover transform hover:scale-105 transition duration-1000 ease-out">
+
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full lg:w-7/12">
+        <div class="mb-10 text-center lg:text-left">
+          <h2 class="hidden lg:block text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-4">
+            Wawasan Almamater
+          </h2>
+          <p class="text-lg text-slate-700 leading-relaxed">
+            Wawasan almamater adalah konsepsi yang melekat pada Universitas Nasional, dan mengandung anggapan sebagai berikut:
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          
+          <!-- Item 1 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center font-bold text-lg shadow-sm ring-1 ring-green-200">
+              1
+            </div>
+            <div class="pt-2">
+              <p class="text-slate-700 leading-relaxed text-base md:text-lg">
+                Perguruan tinggi harus benar-benar merupakan lembaga ilmiah sedangkan kampus harus benar-benar masyarakat ilmiah.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center font-bold text-lg shadow-sm ring-1 ring-green-200">
+              2
+            </div>
+            <div class="pt-2">
+              <p class="text-slate-700 leading-relaxed text-base md:text-lg">
+                Perguruan tinggi sebagai almamater merupakan suatu kesatuan bulat dan mandiri di bawah pimpinan Rektor sebagai pimpinan utama.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center font-bold text-lg shadow-sm ring-1 ring-green-200">
+              3
+            </div>
+            <div class="pt-2">
+              <p class="text-slate-700 leading-relaxed text-base md:text-lg">
+                Keempat unsur sivitas akademika, yakni pengajar, karyawan administrasi, mahasiswa serta Alumnus harus manunggal dengan Almamater berbakti kepadanya dan melalui Almamater mengabdi kepada rakyat, bangsa dan Negara dengan jalan melaksanakan <span class="font-semibold text-slate-900">Tri Dharma Perguruan Tinggi</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="flex items-start gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center font-bold text-lg shadow-sm ring-1 ring-green-200">
+              4
+            </div>
+            <div class="w-full pt-2">
+              <p class="text-slate-700 leading-relaxed text-base md:text-lg mb-5">
+                Keempat unsur sivitas akademika dalam upaya menegakkan perguruan tinggi sebagai lembaga ilmiah dan kampus sebagai masyarakat ilmiah melaksanakan <span class="font-semibold text-slate-900">Tri Karya</span> yaitu:
+              </p>
+              
+              <!-- Sub Items -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-4 ring-1 ring-slate-200 shadow-sm flex items-center gap-3 hover:ring-green-400 transition-all duration-300">
+                  <div class="w-3 h-3 rounded-full bg-green-500 shadow-sm"></div>
+                  <span class="font-semibold text-slate-800">Profesionalisasi</span>
+                </div>
+                <div class="bg-white rounded-xl p-4 ring-1 ring-slate-200 shadow-sm flex items-center gap-3 hover:ring-green-400 transition-all duration-300">
+                  <div class="w-3 h-3 rounded-full bg-green-500 shadow-sm"></div>
+                  <span class="font-semibold text-slate-800">Transpolitisasi</span>
+                </div>
+                <div class="bg-white rounded-xl p-5 ring-1 ring-slate-200 shadow-sm flex items-start gap-4 md:col-span-2 hover:ring-green-400 transition-all duration-300">
+                  <div class="w-3 h-3 rounded-full bg-green-500 mt-1.5 flex-shrink-0 shadow-sm"></div>
+                  <span class="text-slate-700 leading-relaxed">Tatakrama pergaulan di dalam lingkungan perguruan tinggi dan kampus didasarkan atas <strong class="font-medium text-slate-900">asas kekeluargaan</strong> serta menjunjung tinggi keselarasan dan keseimbangan sesuai dengan pandangan hidup <strong class="font-medium text-slate-900">Pancasila</strong>.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{{!-- PERINTIS SECTION --}}
+<section class="relative py-16 md:py-24 overflow-hidden">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full max-w-[1400px]">
+    
+    <!-- Section Header -->
+    <div class="text-center mb-16 md:mb-20">
+      <h3 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+        Perintis Universitas Nasional
+      </h3>
+    </div>
+
+    <!-- Top 3 Founders -->
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-10 lg:gap-12 mb-12 md:mb-20">
+      
+      <!-- Founder 1 -->
+      <div class="group text-center">
+        <div class="relative w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 lg:w-56 lg:h-56 mx-auto mb-3 md:mb-6">
+          <div class="absolute inset-0 bg-green-600 rounded-full transform translate-y-1.5 translate-x-1.5 lg:translate-y-3 lg:translate-x-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 lg:group-hover:translate-x-4 lg:group-hover:translate-y-4 shadow-lg z-0 opacity-80"></div>
+          <div class="relative bg-white w-full h-full rounded-full overflow-hidden z-10 ring-2 md:ring-4 ring-white shadow-md">
+            <img src="{{asset 'images/tentang-unas/profil/perintis-1.png'}}" alt="Perintis 1" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+          </div>
+        </div>
+        <h4 class="text-sm sm:text-base md:text-xl lg:text-2xl font-extrabold text-slate-900 mb-1 leading-tight">Mr. S. Takdir Alisjahbana</h4>
+      </div>
+
+      <!-- Founder 2 -->
+      <div class="group text-center">
+        <div class="relative w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 lg:w-56 lg:h-56 mx-auto mb-3 md:mb-6">
+          <div class="absolute inset-0 bg-green-600 rounded-full transform translate-y-1.5 translate-x-1.5 lg:translate-y-3 lg:translate-x-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 lg:group-hover:translate-x-4 lg:group-hover:translate-y-4 shadow-lg z-0 opacity-80"></div>
+          <div class="relative bg-white w-full h-full rounded-full overflow-hidden z-10 ring-2 md:ring-4 ring-white shadow-md">
+            <img src="{{asset 'images/tentang-unas/profil/perintis-2.png'}}" alt="Perintis 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+          </div>
+        </div>
+        <h4 class="text-sm sm:text-base md:text-xl lg:text-2xl font-extrabold text-slate-900 mb-1 leading-tight">Prof. Sarwono Prawirohardjo</h4>
+      </div>
+
+      <!-- Founder 3 -->
+      <div class="group text-center col-span-2 lg:col-span-1">
+        <div class="relative w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 lg:w-56 lg:h-56 mx-auto mb-3 md:mb-6">
+          <div class="absolute inset-0 bg-green-600 rounded-full transform translate-y-1.5 translate-x-1.5 lg:translate-y-3 lg:translate-x-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 lg:group-hover:translate-x-4 lg:group-hover:translate-y-4 shadow-lg z-0 opacity-80"></div>
+          <div class="relative bg-white w-full h-full rounded-full overflow-hidden z-10 ring-2 md:ring-4 ring-white shadow-md">
+            <img src="{{asset 'images/tentang-unas/profil/perintis-3.png'}}" alt="Perintis 3" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+          </div>
+        </div>
+        <h4 class="text-sm sm:text-base md:text-xl lg:text-2xl font-extrabold text-slate-900 mb-1 leading-tight">DR. Soemitro Djojohadikusumo</h4>
+      </div>
+
+    </div>
+
+    <!-- 24 Additional Founders -->
+    <div class="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm ring-1 ring-slate-200 max-w-6xl mx-auto relative">
+      <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-green-50 rounded-full blur-2xl opacity-60 z-0 pointer-events-none"></div>
+
+      <div class="text-center mb-10 relative z-10">
+        <h4 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4">Perintis Lainnya</h4>
+        <div class="w-20 h-1 bg-green-500 mx-auto rounded-full"></div>
+      </div>
+      
+      <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-x-6 lg:gap-y-5 relative z-10">
+        <!-- List Start -->
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Mr. Prajitno Soewondo</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Hazil</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Kwari Katjabrata</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Dr. Djoehana</span></div></div>
+
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">R.M. Soebagio</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Mr. Adam Bachtiar</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Ny. Noegroho</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Drs. Adam Bachtiar</span></div></div>
+
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Dr. Bahder Djohan</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Dr. Leimena</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Ir. Abd Karim</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Prof. Dr. Soetomo Tjokronegoro</span></div></div>
+
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Mr. Ali Budihardjo</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Poerwodarminta</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Mr. Soetikno</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Jr. TH. A. Resink</span></div></div>
+
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Noegroho</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Seodjatmiko</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">H.B. jassin</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Mochtar Avin</span></div></div>
+
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">L. Damais</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">A. Djoehana</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Nona Boediardjo</span></div></div>
+        <div class="group h-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-4 sm:py-3 transition-all duration-300 hover:border-green-300 hover:bg-green-50/70"><div class="flex items-start gap-2.5 sm:gap-3"><div class="w-2 h-2 mt-1.5 rounded-full bg-green-300 group-hover:bg-green-500 transition-colors duration-300 shadow-sm flex-shrink-0"></div><span class="text-[11px] md:text-[13px] sm:text-sm leading-snug text-slate-700 group-hover:text-slate-900 transition-colors duration-300 font-medium break-words">Nona Roekmini Singgih</span></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{{!-- PIMPINAN YMIK SECTION --}}
+<section class="relative py-16 md:py-24 overflow-hidden bg-slate-50/40">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full max-w-[1400px]">
+    <div data-reveal class="text-center mb-16 md:mb-20 opacity-0 translate-y-6 transition-all duration-700 ease-out">
+      <h3 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+        Pimpinan YMIK
+      </h3>
+      <p class="text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed">
+        Yayasan Memajukan Ilmu dan Kebudayaan (YMIK)
+      </p>
+    </div>
+
+    <!-- 3 Leaders Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 md:gap-12 lg:gap-16 max-w-6xl mx-auto">
+      
+      <!-- Leader 1 -->
+      <div data-reveal data-reveal-delay="40" class="group text-center opacity-0 translate-y-6 transition-all duration-700 ease-out">
+        <div class="relative w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 mx-auto mb-6 md:mb-8">
+          <div class="absolute inset-0 bg-green-600 rounded-full transform translate-y-1.5 translate-x-1.5 lg:translate-y-3 lg:translate-x-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 lg:group-hover:translate-x-4 lg:group-hover:translate-y-4 shadow-lg z-0 opacity-80"></div>
+          <div class="relative bg-white w-full h-full rounded-full overflow-hidden z-10 ring-4 lg:ring-8 ring-white shadow-xl">
+            <img src="{{asset 'images/tentang-unas/profil/ymik-1.png'}}" alt="Pimpinan YMIK 1" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+          </div>
+        </div>
+        <h4 class="text-base sm:text-lg md:text-2xl font-extrabold text-slate-900 mb-2 leading-tight">Dr. Muhammad Noer, M.A.</h4>
+        <p class="text-sm md:text-base text-green-600 font-semibold uppercase tracking-wider">Ketua Pembina</p>
+      </div>
+
+      <!-- Leader 2 -->
+      <div data-reveal data-reveal-delay="90" class="group text-center opacity-0 translate-y-6 transition-all duration-700 ease-out">
+        <div class="relative w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 mx-auto mb-6 md:mb-8">
+          <div class="absolute inset-0 bg-green-600 rounded-full transform translate-y-1.5 translate-x-1.5 lg:translate-y-3 lg:translate-x-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 lg:group-hover:translate-x-4 lg:group-hover:translate-y-4 shadow-lg z-0 opacity-80"></div>
+          <div class="relative bg-white w-full h-full rounded-full overflow-hidden z-10 ring-4 lg:ring-8 ring-white shadow-xl">
+            <img src="{{asset 'images/tentang-unas/profil/ymik-2.png'}}" alt="Pimpinan YMIK 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+          </div>
+        </div>
+        <h4 class="text-base sm:text-lg md:text-2xl font-extrabold text-slate-900 mb-2 leading-tight">Dr. Ramlan Siregar, M.Si.</h4>
+        <p class="text-sm md:text-base text-green-600 font-semibold uppercase tracking-wider">Ketua Pengurus</p>
+      </div>
+
+      <!-- Leader 3 (Centered on small screens) -->
+      <div data-reveal data-reveal-delay="140" class="group text-center col-span-2 lg:col-span-1 opacity-0 translate-y-6 transition-all duration-700 ease-out">
+        <div class="relative w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 mx-auto mb-6 md:mb-8">
+          <div class="absolute inset-0 bg-green-600 rounded-full transform translate-y-1.5 translate-x-1.5 lg:translate-y-3 lg:translate-x-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2 lg:group-hover:translate-x-4 lg:group-hover:translate-y-4 shadow-lg z-0 opacity-80"></div>
+          <div class="relative bg-white w-full h-full rounded-full overflow-hidden z-10 ring-4 lg:ring-8 ring-white shadow-xl">
+            <img src="{{asset 'images/tentang-unas/profil/ymik-3.png'}}" alt="Pimpinan YMIK 3" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+          </div>
+        </div>
+        <h4 class="text-base sm:text-lg md:text-2xl font-extrabold text-slate-900 mb-2 leading-tight">Prof. Ainun Na’im, Ph.D., M.B.A.</h4>
+        <p class="text-sm md:text-base text-green-600 font-semibold uppercase tracking-wider">Pengawas</p>
+      </div>
+    </div>
+  </div>
+</section>

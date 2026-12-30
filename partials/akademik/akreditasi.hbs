@@ -1,0 +1,296 @@
+<section class="w-full bg-nu-bg py-16 lg:py-24 font-body relative overflow-hidden">
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-nu-primary/[0.03] blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-nu-accent/[0.04] blur-3xl pointer-events-none"></div>
+
+    <div class="container mx-auto px-4 max-w-7xl relative z-10">
+
+        {{#get "posts" filter="tag:akreditasi-institusi" limit="1"}}
+            {{#foreach posts}}
+            <div class="mb-24 reveal-akreditasi" style="transition-delay: 100ms;">
+                <div class="bg-white rounded-[2rem] p-8 lg:p-12 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] border border-gray-100 flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-nu-bg to-white rounded-bl-full -z-10"></div>
+                    
+                    <div class="w-full lg:w-1/2 space-y-6 lg:pr-8">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-nu-accent/10 text-nu-accent font-bold text-xs uppercase tracking-widest rounded-full">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            Tersertifikasi Nasional
+                        </div>
+                        
+                        <h3 class="text-3xl md:text-4xl font-heading font-bold text-nu-text leading-tight">{{title}}</h3>
+                        
+                        <div class="text-gray-600 text-lg leading-relaxed 
+                                    [&_p]:mb-4 [&_strong]:text-nu-dark [&_a]:text-nu-primary [&_a]:underline hover:[&_a]:text-nu-accent">
+                            {{content}}
+                        </div>
+                        
+                        {{#if custom_excerpt}}
+                        <div class="inline-flex items-center bg-gray-50 border border-gray-100 rounded-2xl p-4 md:p-5 shadow-sm mt-4">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-nu-primary to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-nu-primary/30 mr-5">
+                                <span class="text-4xl md:text-5xl font-black text-white">{{custom_excerpt}}</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Badan Akreditasi</p>
+                                <h4 class="text-xl font-bold text-nu-dark">BAN-PT</h4>
+                                <p class="text-sm text-gray-500">Berlaku untuk seluruh operasional institusi kampus.</p>
+                            </div>
+                        </div>
+                        {{/if}}
+                    </div>
+                    
+                    {{#if feature_image}}
+                    <div class="w-full lg:w-1/2 relative group perspective-1000">
+                        <div class="absolute inset-0 bg-nu-primary/10 transform rotate-3 rounded-2xl -z-10 transition-transform duration-500 group-hover:rotate-6"></div>
+                        <div class="absolute inset-0 bg-nu-accent/10 transform -rotate-2 rounded-2xl -z-20 transition-transform duration-500 group-hover:-rotate-4"></div>
+                        
+                        <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)]">
+                            <img src="{{img_url feature_image}}" alt="{{title}}" class="w-full h-auto object-contain relative z-0">
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+            {{else}}
+            <div class="mb-24 bg-white rounded-2xl p-8 border border-gray-100 shadow-sm text-center">
+                <p class="text-gray-600">Silakan buat post baru di Ghost Admin dengan tag <strong>akreditasi-institusi</strong> untuk Akreditasi Institusi UNAS.</p>
+            </div>
+            {{/foreach}}
+        {{/get}}
+
+        <div class="text-center mb-12 reveal-akreditasi">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-nu-accent/10 text-nu-accent font-bold text-xs uppercase tracking-widest rounded-full mb-4">
+                Program Studi & Profesi
+            </div>
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-nu-dark mb-4">Akreditasi Program Studi</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">Pilih fakultas di bawah ini untuk melihat detail peringkat akreditasi program studi.</p>
+        </div>
+
+        {{#get "posts" filter="tag:akreditasi-prodi" limit="100" order="title asc"}}
+            {{#if posts}}
+                <div class="flex flex-wrap justify-center gap-3 mb-10 reveal-akreditasi transition-delay-200">
+                    {{#foreach posts}}
+                        <button class="akr-tab-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 {{#if @first}}bg-nu-primary text-white shadow-md shadow-nu-primary/30 active{{else}}bg-gray-100 text-gray-600 hover:bg-gray-200{{/if}}" data-akr-target="akr-{{slug}}">{{title}}</button>
+                    {{/foreach}}
+                </div>
+
+                <div class="relative reveal-akreditasi transition-delay-300">
+                    {{#foreach posts}}
+                        <div id="akr-{{slug}}" class="akr-tab-content {{#unless @first}}hidden{{/unless}} transition-all duration-300">
+                         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10 lg:p-12 text-gray-600 leading-relaxed text-base
+                                    [&_h2]:text-3xl [&_h2]:font-heading [&_h2]:font-bold [&_h2]:text-nu-dark [&_h2]:mb-6 [&_h2]:border-b [&_h2]:pb-4
+                                    [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-nu-primary [&_h3]:mb-4 [&_h3]:mt-8
+                                    [&_p]:mb-5
+                                    [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-5
+                                    [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-5
+                                    [&_li]:mb-2
+                                    [&_a]:text-nu-primary [&_a]:underline [&_a]:decoration-nu-primary/30 hover:[&_a]:decoration-nu-accent hover:[&_a]:text-nu-accent [&_a]:transition-colors
+                                    [&_table]:w-full [&_table]:border-collapse [&_table]:mb-8 [&_table]:bg-white [&_table]:rounded-2xl [&_table]:overflow-hidden [&_table]:shadow-xl [&_table]:shadow-gray-200/30 [&_table]:border [&_table]:border-gray-100 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto md:[&_table]:table
+                                  [&_thead]:bg-nu-primary [&_thead]:text-white
+                                    [&_td]:py-5 [&_td]:px-5 [&_td]:border-b [&_td]:border-gray-50 [&_td]:text-sm [&_td]:align-middle [&_td]:text-gray-600
+                                    [&_th]:py-5 [&_th]:px-5 [&_th]:text-left [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-widest [&_th]:whitespace-nowrap
+                                    [&_tr:last-child_td]:border-b-0
+                                    [&_tr]:transition-colors hover:[&_tr]:bg-gray-50/50
+                                    [&_img]:rounded-xl [&_img]:shadow-lg [&_img]:my-6 [&_img]:max-w-full [&_img]:h-auto
+                                    [&_blockquote]:border-l-4 [&_blockquote]:border-nu-accent [&_blockquote]:bg-gray-50 [&_blockquote]:p-4 [&_blockquote]:rounded-r-lg [&_blockquote]:italic [&_blockquote]:my-6
+                                    [&_a[class*='btn']]:inline-flex [&_a[class*='btn']]:items-center [&_a[class*='btn']]:justify-center
+                                    [&_a[class*='btn']]:transition-all [&_a[class*='btn']]:duration-200
+                                    hover:[&_a[class*='btn']]:brightness-90 hover:[&_a[class*='btn']]:scale-95 hover:[&_a[class*='btn']]:shadow-lg">
+                                {{content}}
+                            </div>
+                        </div>
+                    {{/foreach}}
+                </div>
+            {{else}}
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center max-w-3xl mx-auto">
+                    <div class="w-16 h-16 bg-nu-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-nu-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-nu-dark mb-2">Belum Ada Data Fakultas/Prodi</h3>
+                    <p class="text-gray-600 mb-6">Silakan buat Post baru di Ghost Admin untuk menambahkan data Fakultas dan Program Studi.</p>
+                    <div class="text-sm bg-gray-50 inline-block px-6 py-4 rounded-xl border border-gray-200 text-left w-full md:w-auto shadow-inner">
+                        <strong class="text-nu-dark block mb-2 text-base">Ikuti Panduan Berikut:</strong>
+                        <ol class="list-decimal pl-5 space-y-1 text-gray-600">
+                            <li>Gunakan tag <strong>akreditasi-prodi</strong> pada Post.</li>
+                            <li><strong>Judul Post</strong> = Nama Tab Fakultas (Contoh: "Fakultas Ilmu Kesehatan").</li>
+                            <li><strong>Konten</strong> = Buat tabel dengan 6 Header persis seperti ini:</li>
+                        </ol>
+                        <div class="mt-3 p-3 bg-white border border-gray-200 rounded-lg shadow-sm overflow-x-auto">
+                            <code class="text-xs text-nu-primary font-bold whitespace-nowrap">Program Studi | Jenjang | SK BAN PT | Peringkat | TMT | Download</code>
+                        </div>
+                    </div>
+                </div>
+            {{/if}}
+        {{/get}}
+
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const tabBtns = document.querySelectorAll('.akr-tab-btn');
+        let isAnimating = false;
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.classList.contains('active') || isAnimating) return;
+                
+                const targetId = btn.getAttribute('data-akr-target');
+                const targetContent = document.getElementById(targetId);
+                const currentContent = document.querySelector('.akr-tab-content:not(.hidden)');
+                
+                if (!targetContent) return;
+                isAnimating = true;
+
+                tabBtns.forEach(b => {
+                    b.classList.remove('bg-nu-primary', 'text-white', 'shadow-md', 'shadow-nu-primary/30', 'active');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                btn.classList.add('bg-nu-primary', 'text-white', 'shadow-md', 'shadow-nu-primary/30', 'active');
+                btn.classList.remove('bg-gray-100', 'text-gray-600');
+
+                if (currentContent) {
+                    currentContent.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                    currentContent.style.opacity = '0';
+                    currentContent.style.transform = 'translateY(-10px)';
+                    
+                    setTimeout(() => {
+                        currentContent.classList.add('hidden');
+                        currentContent.style.transform = '';
+                        showNext();
+                    }, 300);
+                } else {
+                    showNext();
+                }
+
+                function showNext() {
+                    targetContent.classList.remove('hidden');
+                    targetContent.style.opacity = '0';
+                    targetContent.style.transform = 'translateY(15px)';
+                    targetContent.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    
+                    // Force reflow
+                    void targetContent.offsetWidth;
+                    
+                    targetContent.style.opacity = '1';
+                    targetContent.style.transform = 'translateY(0)';
+                    
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 400);
+                }
+            });
+        });
+
+        const revealElements = document.querySelectorAll(".reveal-akreditasi");
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        if (prefersReducedMotion) {
+            revealElements.forEach(el => {
+                el.classList.remove("opacity-0", "translate-y-8", "translate-y-12");
+            });
+        } else {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add("!opacity-100", "!translate-y-0");
+                        }, 50);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px"
+            });
+
+            revealElements.forEach((el) => {
+                el.classList.add("opacity-0", "translate-y-12", "transition-all", "duration-700", "ease-out");
+                revealObserver.observe(el);
+            });
+        }
+
+        const tabContents = document.querySelectorAll('.akr-tab-content table');
+        tabContents.forEach(table => {
+            const thead = table.querySelector('thead');
+            const tbody = table.querySelector('tbody');
+            if (!thead || !tbody) return;
+
+            const headers = Array.from(thead.querySelectorAll('th')).map(th => th.textContent.trim().toLowerCase());
+            
+            const prodiIndex = headers.findIndex(h => h.includes('program studi') || h.includes('prodi'));
+            const jenjangIndex = headers.findIndex(h => h.includes('jenjang') || h.includes('strata'));
+            const peringkatIndex = headers.findIndex(h => h.includes('peringkat') || h.includes('akreditasi') || h.includes('nilai'));
+            const downloadIndex = headers.findIndex(h => h.includes('download') || h.includes('unduh') || h.includes('sertifikat'));
+            const tmtIndex = headers.findIndex(h => h.includes('tmt') || h.includes('berlaku'));
+            const skIndex = headers.findIndex(h => h.includes('sk ban pt') || h.includes('sk '));
+
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                
+                if (prodiIndex !== -1 && cells[prodiIndex]) {
+                    cells[prodiIndex].classList.add('font-bold', 'text-nu-dark');
+                }
+
+                if (jenjangIndex !== -1 && cells[jenjangIndex]) {
+                    const text = cells[jenjangIndex].textContent.trim();
+                    if (text && text !== '-') {
+                        cells[jenjangIndex].innerHTML = `<span class="inline-flex items-center justify-center px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-md border border-gray-200">${text}</span>`;
+                        cells[jenjangIndex].classList.add('whitespace-nowrap');
+                    }
+                }
+
+                if (peringkatIndex !== -1 && cells[peringkatIndex]) {
+                    const val = cells[peringkatIndex].textContent.trim().toLowerCase();
+                    if (val && val !== '-') {
+                        let badgeClass = 'bg-gray-100 text-gray-700 border-gray-200'; // Default
+                        
+                        if (val.includes('unggul') || val === 'a') {
+                            badgeClass = 'bg-amber-100 text-amber-800 border-amber-200 shadow-sm shadow-amber-100'; // Gold
+                        } else if (val.includes('baik sekali') || val === 'b') {
+                            badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200 shadow-sm shadow-emerald-100'; // Green
+                        } else if (val.includes('baik') || val === 'c') {
+                            badgeClass = 'bg-blue-100 text-blue-800 border-blue-200 shadow-sm shadow-blue-100'; // Blue
+                        }
+
+                        cells[peringkatIndex].innerHTML = `<span class="inline-flex items-center justify-center px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full border ${badgeClass}">${cells[peringkatIndex].textContent.trim()}</span>`;
+                        cells[peringkatIndex].classList.add('whitespace-nowrap');
+                    }
+                }
+
+                if (tmtIndex !== -1 && cells[tmtIndex]) {
+                    cells[tmtIndex].classList.add('tabular-nums', 'text-gray-500', 'whitespace-nowrap');
+                }
+
+                if (skIndex !== -1 && cells[skIndex]) {
+                    cells[skIndex].classList.add('text-xs', 'font-medium', 'text-gray-500');
+                }
+
+                if (downloadIndex !== -1 && cells[downloadIndex]) {
+                    const link = cells[downloadIndex].querySelector('a');
+                    let url = '';
+                    if (link) {
+                        url = link.getAttribute('href');
+                    } else {
+                        const text = cells[downloadIndex].textContent.trim();
+                        if (text.startsWith('http')) url = text;
+                    }
+
+                    if (url) {
+                        cells[downloadIndex].innerHTML = `
+                            <a href="${url}" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 text-black transition-all duration-300 rounded-xl text-xs font-bold !no-underline transform hover:-translate-y-0.5 active:scale-95">
+                                <svg class="w-4 h-4 transition-transform group-hover:bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                <span>Unduh</span>
+                            </a>
+                        `;
+                    } else {
+                        const text = cells[downloadIndex].textContent.trim();
+                        if (!text || text === '-') {
+                            cells[downloadIndex].innerHTML = `<span class="text-gray-400 text-xs italic">Tidak tersedia</span>`;
+                        }
+                    }
+                }
+            });
+        });
+    });
+</script>

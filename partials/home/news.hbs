@@ -1,0 +1,152 @@
+<section id="berita" class="bg-gradient-to-b from-white to-[#f0fdfa] py-16 md:py-20">
+  <div class="mx-auto w-full max-w-[1180px] px-4 sm:px-5 md:px-6">
+    
+    <div data-reveal class="mx-auto max-w-3xl text-center opacity-0 translate-y-6 transition-all duration-700 ease-out">
+      <span
+        class="inline-flex rounded-full bg-[#e3f2e8] px-[0.7rem] py-[0.35rem] text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[#13653f]">LINTAS KABAR</span>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight text-[#163523] md:text-4xl">Pusat Informasi & Berita</h2>
+      <p class="mx-auto mt-4 max-w-[700px] text-base leading-relaxed text-[#4a5c53] md:text-lg">Informasi seputar akademik dan agenda Universitas Nasional, serta ragam berita umum terkini.</p>
+    </div>
+
+    <div class="mt-10 overflow-hidden min-w-0">
+      
+      <div id="tab-berita" class="nu-news-tab-pane block opacity-100 transform translate-y-0 transition-all duration-300 ease-out">
+        <div class="news-slider-wrapper">
+          <div class="mb-[1.5rem] flex flex-wrap items-center justify-between gap-4 max-[640px]:mb-[1rem] max-[640px]:flex-col max-[640px]:items-start" aria-label="Navigasi berita">
+            
+            <div class="flex flex-wrap flex-1 items-center gap-4 lg:gap-5 w-full">
+              <div class="inline-flex items-center gap-[0.65rem] shrink-0">
+                <button type="button" data-news-nav="prev" aria-label="Geser ke berita sebelumnya" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button type="button" data-news-nav="next" aria-label="Geser ke berita berikutnya" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              
+              <nav class="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0 border-l border-[#d4e7da] pl-4 lg:pl-5 max-[640px]:border-none max-[640px]:pl-0 max-[640px]:mt-2" aria-label="Menu Tag Berita">
+                <button type="button" class="nu-news-tab-btn active text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-[#b8d7c4] bg-[#e8f5ee] text-[#13653f]" data-target="tab-berita">
+                  Berita
+                </button>
+                <button type="button" class="nu-news-tab-btn text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-transparent text-[#4e6357] hover:bg-[#e8f5ee]/50 hover:text-[#13653f]" data-target="tab-pengumuman">
+                  Kegiatan
+                </button>
+                <button type="button" class="nu-news-tab-btn text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-transparent text-[#4e6357] hover:bg-[#e8f5ee]/50 hover:text-[#13653f]" data-target="tab-pojok-berita">
+                  Pojok Berita
+                </button>
+              </nav>
+            </div>
+
+            <a href="/berita/" class="shrink-0 inline-flex items-center justify-center rounded-full border border-[#b8d7c4] bg-white px-5 py-2.5 text-[0.9rem] font-bold text-[#1b4d33] transition-all duration-200 hover:-translate-y-px hover:border-[#8cc4a6] hover:bg-[#eff8f3] max-[640px]:w-full max-[640px]:mt-2">Lihat Semua Informasi</a>
+          </div>
+          
+          <div data-news-slider class="flex snap-x snap-mandatory overflow-x-auto gap-[0.9rem] pb-4 [scrollbar-width:none] min-[641px]:gap-4 [&::-webkit-scrollbar]:hidden" style="overflow-y:hidden;">
+            {{#get "posts" limit="6" filter="tag:berita" include="tags,authors"}}
+              {{#foreach posts}}
+                {{> "home/news-card" }}
+              {{else}}
+                <div class="w-full py-12 text-center text-[#4e6357] font-medium border border-dashed border-[#d4e7da] rounded-2xl">Belum ada berita dalam kategori ini.</div>
+              {{/foreach}}
+            {{/get}}
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-pengumuman" class="nu-news-tab-pane hidden opacity-0 transform translate-y-4 transition-all duration-300 ease-out">
+        <div class="news-slider-wrapper">
+          <div class="mb-[1.5rem] flex flex-wrap items-center justify-between gap-4 max-[640px]:mb-[1rem] max-[640px]:flex-col max-[640px]:items-start" aria-label="Navigasi berita">
+            
+            <div class="flex flex-wrap flex-1 items-center gap-4 lg:gap-5 w-full">
+              <div class="inline-flex items-center gap-[0.65rem] shrink-0">
+                <button type="button" data-news-nav="prev" aria-label="Geser ke berita sebelumnya" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button type="button" data-news-nav="next" aria-label="Geser ke berita berikutnya" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              
+              <nav class="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0 border-l border-[#d4e7da] pl-4 lg:pl-5 max-[640px]:border-none max-[640px]:pl-0 max-[640px]:mt-2" aria-label="Menu Tag Berita">
+                <button type="button" class="nu-news-tab-btn text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-transparent text-[#4e6357] hover:bg-[#e8f5ee]/50 hover:text-[#13653f]" data-target="tab-berita">
+                  Berita
+                </button>
+                <button type="button" class="nu-news-tab-btn active text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-[#b8d7c4] bg-[#e8f5ee] text-[#13653f]" data-target="tab-pengumuman">
+                  Kegiatan
+                </button>
+                <button type="button" class="nu-news-tab-btn text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-transparent text-[#4e6357] hover:bg-[#e8f5ee]/50 hover:text-[#13653f]" data-target="tab-pojok-berita">
+                  Pojok Berita
+                </button>
+              </nav>
+            </div>
+
+            <a href="/berita/" class="shrink-0 inline-flex items-center justify-center rounded-full border border-[#b8d7c4] bg-white px-5 py-2.5 text-[0.9rem] font-bold text-[#1b4d33] transition-all duration-200 hover:-translate-y-px hover:border-[#8cc4a6] hover:bg-[#eff8f3] max-[640px]:w-full max-[640px]:mt-2">Lihat Semua Informasi</a>
+          </div>
+          
+          <div data-news-slider class="flex snap-x snap-mandatory overflow-x-auto gap-[0.9rem] pb-4 [scrollbar-width:none] min-[641px]:gap-4 [&::-webkit-scrollbar]:hidden" style="overflow-y:hidden;">
+            {{#get "posts" limit="6" filter="tag:kegiatan" include="tags,authors"}}
+              {{#foreach posts}}
+                {{> "home/news-card" }}
+              {{else}}
+                <div class="w-full py-12 text-center text-[#4e6357] font-medium border border-dashed border-[#d4e7da] rounded-2xl">Belum ada berita dalam kategori ini.</div>
+              {{/foreach}}
+            {{/get}}
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-pojok-berita" class="nu-news-tab-pane hidden opacity-0 transform translate-y-4 transition-all duration-300 ease-out">
+        <div class="news-slider-wrapper">
+          <div class="mb-[1.5rem] flex flex-wrap items-center justify-between gap-4 max-[640px]:mb-[1rem] max-[640px]:flex-col max-[640px]:items-start" aria-label="Navigasi berita">
+            
+            <div class="flex flex-wrap flex-1 items-center gap-4 lg:gap-5 w-full">
+              <div class="inline-flex items-center gap-[0.65rem] shrink-0">
+                <button type="button" data-news-nav="prev" aria-label="Geser ke berita sebelumnya" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button type="button" data-news-nav="next" aria-label="Geser ke berita berikutnya" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              
+              <nav class="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0 border-l border-[#d4e7da] pl-4 lg:pl-5 max-[640px]:border-none max-[640px]:pl-0 max-[640px]:mt-2" aria-label="Menu Tag Berita">
+                <button type="button" class="nu-news-tab-btn text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-transparent text-[#4e6357] hover:bg-[#e8f5ee]/50 hover:text-[#13653f]" data-target="tab-berita">
+                  Berita
+                </button>
+                <button type="button" class="nu-news-tab-btn text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-transparent text-[#4e6357] hover:bg-[#e8f5ee]/50 hover:text-[#13653f]" data-target="tab-pengumuman">
+                  Kegiatan
+                </button>
+                <button type="button" class="nu-news-tab-btn active text-[0.9rem] whitespace-nowrap px-[1.1rem] py-2 rounded-full font-bold transition-all border border-[#b8d7c4] bg-[#e8f5ee] text-[#13653f]" data-target="tab-pojok-berita">
+                  Pojok Berita
+                </button>
+              </nav>
+            </div>
+
+            <a href="/berita/" class="shrink-0 inline-flex items-center justify-center rounded-full border border-[#b8d7c4] bg-white px-5 py-2.5 text-[0.9rem] font-bold text-[#1b4d33] transition-all duration-200 hover:-translate-y-px hover:border-[#8cc4a6] hover:bg-[#eff8f3] max-[640px]:w-full max-[640px]:mt-2">Lihat Semua Informasi</a>
+          </div>
+          
+          <div data-news-slider class="flex snap-x snap-mandatory overflow-x-auto gap-[0.9rem] pb-4 [scrollbar-width:none] min-[641px]:gap-4 [&::-webkit-scrollbar]:hidden" style="overflow-y:hidden;">
+            {{#get "posts" limit="6" filter="tag:pojok-berita" include="tags,authors"}}
+              {{#foreach posts}}
+                {{> "home/news-card" }}
+              {{else}}
+                <div class="w-full py-12 text-center text-[#4e6357] font-medium border border-dashed border-[#d4e7da] rounded-2xl">Belum ada berita dalam kategori ini.</div>
+              {{/foreach}}
+            {{/get}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

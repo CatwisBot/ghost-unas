@@ -1,0 +1,854 @@
+<style>
+    /* ── Fakultas Page Styles ── */
+    .fak-container { max-width: 56rem; margin: 2.5rem auto 0; padding: 0 0.75rem; }
+
+    /* Tab buttons */
+    .fak-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    .fak-tab {
+        border: none; cursor: pointer; border-radius: 9999px;
+        padding: 0.5rem 1.25rem; font-weight: 600; font-size: 0.875rem;
+        background: #fff; color: #14532d; box-shadow: 0 1px 3px rgba(0,0,0,.1);
+        transition: all .2s ease;
+    }
+    .fak-tab:hover { background: #f0fdf4; }
+    .fak-tab.active { background: #14532d; color: #fff; box-shadow: 0 2px 8px rgba(20,83,45,.35); }
+
+    /* Dekan profile */
+    .fak-dekan { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
+    .fak-dekan-img {
+        width: 11rem; height: 11rem; border-radius: 50%; object-fit: cover;
+        border: 4px solid #14532d; box-shadow: 0 4px 14px rgba(20,83,45,.25);
+        margin-bottom: 0.75rem; background: #e5e7eb;
+    }
+    .fak-dekan-name { font-size: 1.25rem; font-weight: 700; color: #14532d; text-align: center; }
+    .fak-dekan-title { font-size: 1rem; color: #374151; text-align: center; }
+
+    /* Tables */
+    .fak-section-title { font-size: 1rem; font-weight: 600; color: #14532d; margin-bottom: 0.5rem; }
+    .fak-table-wrap { overflow-x: auto; margin-bottom: 2rem; }
+    .fak-table {
+        width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0;
+        background: #fff; border-radius: 0.75rem; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+        overflow: hidden; font-size: 0.9375rem;
+    }
+    .fak-table thead { background: #14532d; color: #fff; }
+    .fak-table th { padding: 0.75rem 1.5rem; text-align: left; font-weight: 600; }
+    .fak-table td { padding: 0.75rem 1.5rem; border-bottom: 1px solid #e5e7eb; }
+    .fak-table tbody tr:last-child td { border-bottom: none; }
+    .fak-table tbody tr:hover { background: #f0fdf4; }
+
+    /* Smooth faculty switch animation (lightweight) */
+    .fak-content-anim-target {
+        transition: opacity .46s ease, transform .72s cubic-bezier(.16,1,.3,1);
+        will-change: opacity, transform;
+    }
+    .fak-content-anim-target.is-leaving {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+    .fak-content-anim-target.is-entering {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    /* Edit button — hidden until admin authenticates */
+    .fak-edit-btn {
+        position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 900;
+        background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+        color: #fff; border: none; border-radius: 1rem; padding: 0.75rem 1.5rem;
+        font-weight: 700; font-size: 0.9375rem; cursor: pointer;
+        box-shadow: 0 4px 20px rgba(20,83,45,.4); transition: all .25s ease;
+        display: none; align-items: center; gap: 0.5rem;
+    }
+    .fak-edit-btn.visible { display: flex; }
+    .fak-edit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(20,83,45,.5); }
+    .fak-edit-btn svg { width: 1.125rem; height: 1.125rem; }
+
+    /* Modal overlay */
+    .fak-modal-overlay {
+        position: fixed; inset: 0; z-index: 1000;
+        background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center;
+        padding: 1rem;
+    }
+    .fak-modal-overlay.open { display: flex; }
+
+    /* Modal */
+    .fak-modal {
+        background: #fff; border-radius: 1rem; width: 100%; max-width: 52rem;
+        max-height: 90vh; display: flex; flex-direction: column;
+        box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden;
+    }
+    .fak-modal-header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 1.25rem 1.5rem; border-bottom: 1px solid #e5e7eb;
+        background: linear-gradient(135deg, #14532d 0%, #166534 100%); color: #fff;
+    }
+    .fak-modal-header h2 { font-size: 1.125rem; font-weight: 700; margin: 0; }
+    .fak-modal-close {
+        background: rgba(255,255,255,.2); border: none; color: #fff; border-radius: 0.5rem;
+        width: 2rem; height: 2rem; cursor: pointer; font-size: 1.25rem;
+        display: flex; align-items: center; justify-content: center;
+        transition: background .2s;
+    }
+    .fak-modal-close:hover { background: rgba(255,255,255,.35); }
+
+    .fak-modal-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+
+    /* Modal tabs */
+    .fak-modal-tabs { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 1.25rem; }
+    .fak-modal-tab {
+        border: 2px solid #d1d5db; background: #fff; color: #374151;
+        border-radius: 0.5rem; padding: 0.375rem 0.875rem; font-weight: 600;
+        font-size: 0.8125rem; cursor: pointer; transition: all .2s;
+    }
+    .fak-modal-tab:hover { border-color: #14532d; color: #14532d; }
+    .fak-modal-tab.active { background: #14532d; color: #fff; border-color: #14532d; }
+
+    /* Form fields */
+    .fak-field { margin-bottom: 1rem; }
+    .fak-label { display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.25rem; }
+    .fak-input {
+        width: 100%; padding: 0.5rem 0.75rem; border: 2px solid #d1d5db;
+        border-radius: 0.5rem; font-size: 0.875rem; transition: border-color .2s;
+        box-sizing: border-box;
+    }
+    .fak-input:focus { outline: none; border-color: #14532d; box-shadow: 0 0 0 3px rgba(20,83,45,.12); }
+
+    .fak-fieldset {
+        border: 2px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem;
+        margin-bottom: 1rem; background: #fafafa;
+    }
+    .fak-fieldset-title { font-size: 0.875rem; font-weight: 700; color: #14532d; margin-bottom: 0.75rem; }
+
+    .fak-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 640px) { .fak-row { grid-template-columns: 1fr; } }
+
+    .fak-add-btn {
+        background: #f0fdf4; border: 2px dashed #86efac; border-radius: 0.5rem;
+        padding: 0.5rem; width: 100%; cursor: pointer; color: #14532d;
+        font-weight: 600; font-size: 0.8125rem; transition: all .2s;
+    }
+    .fak-add-btn:hover { background: #dcfce7; border-color: #4ade80; }
+
+    .fak-remove-btn {
+        background: #fef2f2; border: 1px solid #fecaca; border-radius: 0.375rem;
+        padding: 0.25rem 0.625rem; cursor: pointer; color: #dc2626;
+        font-size: 0.75rem; font-weight: 600; transition: all .2s;
+    }
+    .fak-remove-btn:hover { background: #fee2e2; }
+
+    /* Modal footer */
+    .fak-modal-footer {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 0.75rem; padding: 1rem 1.5rem; border-top: 1px solid #e5e7eb;
+        background: #f9fafb; flex-wrap: wrap;
+    }
+    .fak-btn {
+        border: none; border-radius: 0.5rem; padding: 0.625rem 1.25rem;
+        font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all .2s;
+    }
+    .fak-btn-primary { background: #14532d; color: #fff; }
+    .fak-btn-primary:hover { background: #166534; }
+    .fak-btn-secondary { background: #e5e7eb; color: #374151; }
+    .fak-btn-secondary:hover { background: #d1d5db; }
+    .fak-btn-export { background: #1e40af; color: #fff; }
+    .fak-btn-export:hover { background: #1e3a8a; }
+    .fak-btn-import { background: #7c3aed; color: #fff; }
+    .fak-btn-import:hover { background: #6d28d9; }
+
+    .fak-footer-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .fak-footer-io { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Toast */
+    .fak-toast {
+        position: fixed; bottom: 5rem; right: 1.5rem; z-index: 1100;
+        background: #14532d; color: #fff; padding: 0.75rem 1.25rem;
+        border-radius: 0.75rem; font-weight: 600; font-size: 0.875rem;
+        box-shadow: 0 4px 16px rgba(0,0,0,.2); opacity: 0;
+        transform: translateY(1rem); transition: all .3s ease;
+        pointer-events: none;
+    }
+    .fak-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* JSON Modal */
+    .fak-json-overlay {
+        position: fixed; inset: 0; z-index: 1200;
+        background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .fak-json-overlay.open { display: flex; }
+    .fak-json-modal {
+        background: #fff; border-radius: 1rem; width: 100%; max-width: 44rem;
+        max-height: 85vh; display: flex; flex-direction: column;
+        box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden;
+    }
+    .fak-json-textarea {
+        width: 100%; flex: 1; min-height: 300px; padding: 1rem; font-family: 'Courier New', monospace;
+        font-size: 0.8125rem; border: none; resize: vertical; box-sizing: border-box;
+    }
+    .fak-json-textarea:focus { outline: none; }
+    .fak-json-footer {
+        display: flex; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid #e5e7eb;
+        background: #f9fafb; justify-content: flex-end;
+    }
+
+    /* Password Modal */
+    .fak-pw-overlay {
+        position: fixed; inset: 0; z-index: 1300;
+        background: rgba(0,0,0,.6); backdrop-filter: blur(6px);
+        display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .fak-pw-overlay.open { display: flex; }
+    .fak-pw-modal {
+        background: #fff; border-radius: 1rem; width: 100%; max-width: 24rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,.3); overflow: hidden;
+        animation: fakPwSlideIn .25s ease;
+    }
+    @keyframes fakPwSlideIn {
+        from { opacity: 0; transform: translateY(1.5rem) scale(.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .fak-pw-body { padding: 2rem 1.5rem 1.5rem; text-align: center; }
+    .fak-pw-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .fak-pw-title { font-size: 1.125rem; font-weight: 700; color: #14532d; margin-bottom: 0.25rem; }
+    .fak-pw-desc { font-size: 0.8125rem; color: #6b7280; margin-bottom: 1.25rem; }
+    .fak-pw-input {
+        width: 100%; padding: 0.625rem 0.875rem; border: 2px solid #d1d5db;
+        border-radius: 0.625rem; font-size: 0.9375rem; text-align: center;
+        letter-spacing: 0.15em; box-sizing: border-box; transition: border-color .2s;
+    }
+    .fak-pw-input:focus { outline: none; border-color: #14532d; box-shadow: 0 0 0 3px rgba(20,83,45,.12); }
+    .fak-pw-input.error { border-color: #dc2626; animation: fakPwShake .4s ease; }
+    @keyframes fakPwShake {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-6px); }
+        40%, 80% { transform: translateX(6px); }
+    }
+    .fak-pw-error { font-size: 0.75rem; color: #dc2626; margin-top: 0.5rem; min-height: 1rem; }
+    .fak-pw-footer {
+        display: flex; gap: 0.5rem; padding: 1rem 1.5rem; border-top: 1px solid #e5e7eb;
+        background: #f9fafb; justify-content: flex-end;
+    }
+    .fak-pw-hint {
+        font-size: 0.6875rem; color: #9ca3af; margin-top: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .fak-content-anim-target {
+            transition: none;
+        }
+    }
+</style>
+
+<!--PAGE CONTENT-->
+<div class="fak-container" id="fakultasPage">
+
+    <!-- Faculty Tabs -->
+    <div class="fak-tabs" id="fakTabs"></div>
+
+    <!-- Dekan Profile -->
+    <div class="fak-dekan fak-content-anim-target" id="fakDekan"></div>
+
+    <!-- Jajaran Dekanat Table -->
+    <div class="fak-content-anim-target" id="fakDekanatSection"></div>
+
+    <!-- Program Studi Table -->
+    <div class="fak-content-anim-target" id="fakProdiSection"></div>
+</div>
+
+<!--EDIT BUTTON-->
+<button class="fak-edit-btn" id="fakEditBtn" title="Edit Data Pimpinan">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zM19.5 7.125L16.862 4.487"/>
+    </svg>
+    Edit Data
+</button>
+
+<!--PASSWORD MODAL-->
+<div class="fak-pw-overlay" id="fakPwOverlay">
+    <div class="fak-pw-modal">
+        <div class="fak-pw-body">
+            <div class="fak-pw-icon">🔐</div>
+            <div class="fak-pw-title">Mode Admin</div>
+            <div class="fak-pw-desc">Masukkan password untuk mengakses editor data pimpinan fakultas.</div>
+            <input type="password" class="fak-pw-input" id="fakPwInput" placeholder="••••••••" autocomplete="off">
+            <div class="fak-pw-error" id="fakPwError"></div>
+            <div class="fak-pw-hint">Tekan <kbd style="background:#e5e7eb;padding:0.1rem 0.4rem;border-radius:0.25rem;font-size:0.75rem">Ctrl+Shift+E</kbd> untuk membuka panel ini</div>
+        </div>
+        <div class="fak-pw-footer">
+            <button class="fak-btn fak-btn-secondary" id="fakPwCancel">Batal</button>
+            <button class="fak-btn fak-btn-primary" id="fakPwSubmit">🔓 Masuk</button>
+        </div>
+    </div>
+</div>
+
+<!--TOAST-->
+<div class="fak-toast" id="fakToast"></div>
+
+<!--EDIT MODAL-->
+<div class="fak-modal-overlay" id="fakModalOverlay">
+    <div class="fak-modal">
+        <div class="fak-modal-header">
+            <h2>✏️ Editor Pimpinan Fakultas</h2>
+            <button class="fak-modal-close" id="fakModalClose">&times;</button>
+        </div>
+
+        <div class="fak-modal-body" id="fakModalBody">
+            <div class="fak-modal-tabs" id="fakModalTabs"></div>
+            <div id="fakFormContent"></div>
+        </div>
+
+        <div class="fak-modal-footer">
+            <div class="fak-footer-io">
+                <button class="fak-btn fak-btn-export" id="fakExportBtn">📤 Export JSON</button>
+                <button class="fak-btn fak-btn-import" id="fakImportBtn">📥 Import JSON</button>
+            </div>
+            <div class="fak-footer-actions">
+                <button class="fak-btn fak-btn-secondary" id="fakCancelBtn">Batal</button>
+                <button class="fak-btn fak-btn-primary" id="fakSaveBtn">💾 Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--JSON IMPORT MODAL-->
+<div class="fak-json-overlay" id="fakJsonOverlay">
+    <div class="fak-json-modal">
+        <div class="fak-modal-header">
+            <h2>📥 Import / Edit JSON</h2>
+            <button class="fak-modal-close" id="fakJsonClose">&times;</button>
+        </div>
+        <textarea class="fak-json-textarea" id="fakJsonTextarea" spellcheck="false"></textarea>
+        <div class="fak-json-footer">
+            <button class="fak-btn fak-btn-secondary" id="fakJsonCancel">Batal</button>
+            <button class="fak-btn fak-btn-primary" id="fakJsonApply">Terapkan</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+    var DEFAULT_FAKULTAS = [
+        {
+            id: 'fisip',
+            nama: 'Ilmu Sosial & Ilmu Politik',
+            dekan: {
+                nama: 'Dr. Dummy Dekan, M.Si.',
+                jabatan: 'Dekan Fakultas Ilmu Sosial & Ilmu Politik',
+                foto: ''
+            },
+            dekanat: [
+                { jabatan: 'Wakil Dekan I', nama: 'Dr. Dummy WD1, M.Si.' },
+                { jabatan: 'Wakil Dekan II', nama: 'Dr. Dummy WD2, M.Si.' },
+                { jabatan: 'Kepala Tata Usaha', nama: 'Dummy KTU, S.E.' }
+            ],
+            prodi: [
+                { prodi: 'Ilmu Komunikasi', ketua: 'Dummy Ketua Komunikasi', sekretaris: 'Dummy Sekretaris Komunikasi' },
+                { prodi: 'Ilmu Politik', ketua: 'Dummy Ketua Politik', sekretaris: 'Dummy Sekretaris Politik' },
+                { prodi: 'Sosiologi', ketua: 'Dummy Ketua Sosiologi', sekretaris: 'Dummy Sekretaris Sosiologi' }
+            ]
+        },
+        {
+            id: 'hukum', nama: 'Hukum',
+            dekan: { nama: 'Dr. Dummy Dekan Hukum, S.H., M.H.', jabatan: 'Dekan Fakultas Hukum', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Ilmu Hukum', ketua: '-', sekretaris: '-' }]
+        },
+        {
+            id: 'feb', nama: 'Ekonomi & Bisnis',
+            dekan: { nama: 'Dr. Dummy Dekan FEB, S.E., M.M.', jabatan: 'Dekan Fakultas Ekonomi & Bisnis', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Manajemen', ketua: '-', sekretaris: '-' },{ prodi: 'Akuntansi', ketua: '-', sekretaris: '-' }]
+        },
+        {
+            id: 'biologi', nama: 'Biologi',
+            dekan: { nama: 'Dr. Dummy Dekan Biologi, M.Si.', jabatan: 'Dekan Fakultas Biologi', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Biologi', ketua: '-', sekretaris: '-' }]
+        },
+        {
+            id: 'ftki', nama: 'Teknologi Komunikasi & Informatika',
+            dekan: { nama: 'Dr. Dummy Dekan FTKI, M.Kom.', jabatan: 'Dekan Fakultas Teknologi Komunikasi & Informatika', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Teknik Informatika', ketua: '-', sekretaris: '-' },{ prodi: 'Sistem Informasi', ketua: '-', sekretaris: '-' }]
+        },
+        {
+            id: 'pertanian', nama: 'Pertanian',
+            dekan: { nama: 'Dr. Dummy Dekan Pertanian, M.Si.', jabatan: 'Dekan Fakultas Pertanian', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Agribisnis', ketua: '-', sekretaris: '-' }]
+        },
+        {
+            id: 'fikes', nama: 'Ilmu Kesehatan',
+            dekan: { nama: 'Dr. Dummy Dekan FIKES, M.Kes.', jabatan: 'Dekan Fakultas Ilmu Kesehatan', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Keperawatan', ketua: '-', sekretaris: '-' },{ prodi: 'Kesehatan Masyarakat', ketua: '-', sekretaris: '-' }]
+        },
+        {
+            id: 'fts', nama: 'Teknik & Sains',
+            dekan: { nama: 'Dr. Dummy Dekan FTS, M.T.', jabatan: 'Dekan Fakultas Teknik & Sains', foto: '' },
+            dekanat: [{ jabatan: 'Wakil Dekan I', nama: '-' },{ jabatan: 'Wakil Dekan II', nama: '-' },{ jabatan: 'Kepala Tata Usaha', nama: '-' }],
+            prodi: [{ prodi: 'Teknik Mesin', ketua: '-', sekretaris: '-' },{ prodi: 'Teknik Elektro', ketua: '-', sekretaris: '-' }]
+        }
+    ];
+
+    var STORAGE_KEY = 'unas_fakultas_data';
+    // Password hashed using SHA-256
+    var ADMIN_PASS_HASH = '5738ea0b3c673abfc2ca92f0ab5ce886f443d1a879d75b8071c1a78cbc44afb2';
+    var activeFakultasIndex = 0;
+    var editData = null; 
+    var editFakIndex = 0;
+    var isAdminMode = false;
+    var isSwitchingFaculty = false;
+    var FACULTY_LEAVE_MS = 300;
+    var FACULTY_STAGGER_MS = 220;
+    var FACULTY_ENTER_SETTLE_MS = 760;
+    var REDUCED_MOTION_QUERY = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+    function loadAllData() {
+        if (window.UNAS_FAKULTAS_DATA && typeof window.UNAS_FAKULTAS_DATA === 'object' && !Array.isArray(window.UNAS_FAKULTAS_DATA)) {
+            return JSON.parse(JSON.stringify(window.UNAS_FAKULTAS_DATA));
+        }
+        if (window.UNAS_FAKULTAS_DATA && Array.isArray(window.UNAS_FAKULTAS_DATA)) {
+            return { fakultas: JSON.parse(JSON.stringify(window.UNAS_FAKULTAS_DATA)), badan_biro: [] };
+        }
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return { fakultas: parsed, badan_biro: [] };
+                return parsed;
+            }
+        } catch(e) {}
+        return { fakultas: JSON.parse(JSON.stringify(DEFAULT_FAKULTAS)), badan_biro: [] };
+    }
+
+    function loadData() {
+        return loadAllData().fakultas || [];
+    }
+
+    function saveData(fakData) {
+        var all = loadAllData();
+        all.fakultas = fakData;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }
+
+    function toast(msg) {
+        var el = document.getElementById('fakToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(function() { el.classList.remove('show'); }, 2200);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+    }
+
+    function getProdi(fak) {
+        return fak.prodi || [];
+    }
+
+    function setProdi(fak, arr) {
+        fak.prodi = arr;
+    }
+
+    function prefersReducedMotion() {
+        return REDUCED_MOTION_QUERY ? REDUCED_MOTION_QUERY.matches : false;
+    }
+
+    function getAnimTargets() {
+        return [
+            document.getElementById('fakDekan'),
+            document.getElementById('fakDekanatSection'),
+            document.getElementById('fakProdiSection')
+        ].filter(Boolean);
+    }
+
+    function switchFaculty(nextIndex) {
+        if (isNaN(nextIndex) || nextIndex === activeFakultasIndex || isSwitchingFaculty) return;
+
+        if (prefersReducedMotion()) {
+            activeFakultasIndex = nextIndex;
+            renderPage();
+            return;
+        }
+
+        var targets = getAnimTargets();
+        if (!targets.length) {
+            activeFakultasIndex = nextIndex;
+            renderPage();
+            return;
+        }
+
+        isSwitchingFaculty = true;
+        targets.forEach(function(el) { el.classList.add('is-leaving'); });
+
+        setTimeout(function() {
+            activeFakultasIndex = nextIndex;
+            renderPage();
+
+            var enteredTargets = getAnimTargets();
+            enteredTargets.forEach(function(el) {
+                el.classList.add('is-entering');
+                el.classList.remove('is-leaving');
+            });
+
+            requestAnimationFrame(function() {
+                enteredTargets.forEach(function(el, idx) {
+                    setTimeout(function() {
+                        el.classList.remove('is-entering');
+                    }, idx * FACULTY_STAGGER_MS);
+                });
+            });
+
+            var unlockDelay = (Math.max(enteredTargets.length - 1, 0) * FACULTY_STAGGER_MS) + FACULTY_ENTER_SETTLE_MS;
+            setTimeout(function() {
+                isSwitchingFaculty = false;
+            }, unlockDelay);
+        }, FACULTY_LEAVE_MS);
+    }
+
+    function renderPage() {
+        var data = loadData();
+        if (activeFakultasIndex >= data.length) activeFakultasIndex = 0;
+        var fak = data[activeFakultasIndex];
+
+        // Tabs
+        var tabsHtml = '';
+        for (var i = 0; i < data.length; i++) {
+            tabsHtml += '<button class="fak-tab' + (i === activeFakultasIndex ? ' active' : '') + '" data-fak-index="' + i + '">' + escapeHtml(data[i].nama) + '</button>';
+        }
+        document.getElementById('fakTabs').innerHTML = tabsHtml;
+
+        // Dekan
+        var fallbackImg = "{{asset 'images/general-hero-banner/hero-banner.jpg'}}";
+        var dekanFoto = fak.dekan.foto || "{{asset 'images/fakultas/" + fak.id + "-dekan.jpg'}}";
+        document.getElementById('fakDekan').innerHTML =
+            '<img loading="lazy" src="' + escapeHtml(dekanFoto) + '" onerror="this.onerror=null;this.src=\'' + fallbackImg + '\';" alt="' + escapeHtml(fak.dekan.jabatan) + '" class="fak-dekan-img">' +
+            '<div class="fak-dekan-name">' + escapeHtml(fak.dekan.nama) + '</div>' +
+            '<div class="fak-dekan-title">' + escapeHtml(fak.dekan.jabatan) + '</div>';
+
+        // Dekanat
+        var dekanatHtml = '<div class="fak-section-title">Jajaran Dekanat</div><div class="fak-table-wrap"><table class="fak-table"><thead><tr><th>Jabatan</th><th>Nama</th></tr></thead><tbody>';
+        for (var d = 0; d < fak.dekanat.length; d++) {
+            dekanatHtml += '<tr><td>' + escapeHtml(fak.dekanat[d].jabatan) + '</td><td>' + escapeHtml(fak.dekanat[d].nama) + '</td></tr>';
+        }
+        dekanatHtml += '</tbody></table></div>';
+        document.getElementById('fakDekanatSection').innerHTML = dekanatHtml;
+
+        // Prodi
+        var prodi = getProdi(fak);
+        var prodiHtml = '<div class="fak-section-title">Program Studi</div><div class="fak-table-wrap"><table class="fak-table" style="min-width:600px"><thead><tr><th>Program Studi</th><th>Ketua</th><th>Sekretaris</th></tr></thead><tbody>';
+        for (var p = 0; p < prodi.length; p++) {
+            prodiHtml += '<tr><td>' + escapeHtml(prodi[p].prodi) + '</td><td>' + escapeHtml(prodi[p].ketua) + '</td><td>' + escapeHtml(prodi[p].sekretaris) + '</td></tr>';
+        }
+        prodiHtml += '</tbody></table></div>';
+        document.getElementById('fakProdiSection').innerHTML = prodiHtml;
+
+        // Bind tab clicks
+        document.querySelectorAll('[data-fak-index]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                switchFaculty(parseInt(this.getAttribute('data-fak-index'), 10));
+            });
+        });
+    }
+
+    function renderEditForm() {
+        if (!editData) return;
+
+        // Modal tabs
+        var tabsHtml = '';
+        for (var i = 0; i < editData.length; i++) {
+            tabsHtml += '<button class="fak-modal-tab' + (i === editFakIndex ? ' active' : '') + '" data-edit-fak="' + i + '">' + escapeHtml(editData[i].nama || 'Fakultas ' + (i + 1)) + '</button>';
+        }
+        document.getElementById('fakModalTabs').innerHTML = tabsHtml;
+
+        var fak = editData[editFakIndex];
+        if (!fak) return;
+
+        var html = '';
+
+        // Faculty name & ID
+        html += '<div class="fak-fieldset"><div class="fak-fieldset-title">📌 Informasi Fakultas</div>';
+        html += '<div class="fak-row">';
+        html += '<div class="fak-field"><label class="fak-label">ID (unik, lowercase)</label><input class="fak-input" data-bind="id" value="' + escapeHtml(fak.id) + '"></div>';
+        html += '<div class="fak-field"><label class="fak-label">Nama Fakultas</label><input class="fak-input" data-bind="nama" value="' + escapeHtml(fak.nama) + '"></div>';
+        html += '</div></div>';
+
+        // Dekan
+        html += '<div class="fak-fieldset"><div class="fak-fieldset-title">👤 Dekan</div>';
+        html += '<div class="fak-field"><label class="fak-label">Nama Dekan</label><input class="fak-input" data-bind="dekan.nama" value="' + escapeHtml(fak.dekan.nama) + '"></div>';
+        html += '<div class="fak-row">';
+        html += '<div class="fak-field"><label class="fak-label">Jabatan</label><input class="fak-input" data-bind="dekan.jabatan" value="' + escapeHtml(fak.dekan.jabatan) + '"></div>';
+        html += '<div class="fak-field"><label class="fak-label">URL Foto (kosongkan untuk default)</label><input class="fak-input" data-bind="dekan.foto" value="' + escapeHtml(fak.dekan.foto || '') + '"></div>';
+        html += '</div></div>';
+
+        // Dekanat
+        html += '<div class="fak-fieldset"><div class="fak-fieldset-title">🏛️ Jajaran Dekanat</div>';
+        for (var d = 0; d < fak.dekanat.length; d++) {
+            html += '<div class="fak-row" style="margin-bottom:0.5rem;align-items:end">';
+            html += '<div class="fak-field" style="margin-bottom:0"><label class="fak-label">Jabatan</label><input class="fak-input" data-bind="dekanat.' + d + '.jabatan" value="' + escapeHtml(fak.dekanat[d].jabatan) + '"></div>';
+            html += '<div class="fak-field" style="margin-bottom:0;display:flex;gap:0.5rem;align-items:end"><div style="flex:1"><label class="fak-label">Nama</label><input class="fak-input" data-bind="dekanat.' + d + '.nama" value="' + escapeHtml(fak.dekanat[d].nama) + '"></div>';
+            html += '<button class="fak-remove-btn" data-remove-dekanat="' + d + '">✕</button></div>';
+            html += '</div>';
+        }
+        html += '<button class="fak-add-btn" id="addDekanat">+ Tambah Jabatan</button>';
+        html += '</div>';
+
+        // Prodi
+        var prodi = getProdi(fak);
+        html += '<div class="fak-fieldset"><div class="fak-fieldset-title">📚 Program Studi</div>';
+        for (var p = 0; p < prodi.length; p++) {
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0.5rem;margin-bottom:0.5rem;align-items:end">';
+            html += '<div class="fak-field" style="margin-bottom:0"><label class="fak-label">Prodi</label><input class="fak-input" data-bind="prodi.' + p + '.prodi" value="' + escapeHtml(prodi[p].prodi) + '"></div>';
+            html += '<div class="fak-field" style="margin-bottom:0"><label class="fak-label">Ketua</label><input class="fak-input" data-bind="prodi.' + p + '.ketua" value="' + escapeHtml(prodi[p].ketua) + '"></div>';
+            html += '<div class="fak-field" style="margin-bottom:0"><label class="fak-label">Sekretaris</label><input class="fak-input" data-bind="prodi.' + p + '.sekretaris" value="' + escapeHtml(prodi[p].sekretaris) + '"></div>';
+            html += '<button class="fak-remove-btn" data-remove-prodi="' + p + '">✕</button>';
+            html += '</div>';
+        }
+        html += '<button class="fak-add-btn" id="addProdi">+ Tambah Program Studi</button>';
+        html += '</div>';
+
+        document.getElementById('fakFormContent').innerHTML = html;
+
+        // Bind modal tab clicks
+        document.querySelectorAll('[data-edit-fak]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                collectFormData();
+                editFakIndex = parseInt(this.getAttribute('data-edit-fak'), 10);
+                renderEditForm();
+            });
+        });
+
+        // Bind input changes (live sync)
+        document.querySelectorAll('[data-bind]').forEach(function(input) {
+            input.addEventListener('input', function() {
+                var path = this.getAttribute('data-bind');
+                setNestedValue(editData[editFakIndex], path, this.value);
+            });
+        });
+
+        // Add dekanat
+        var addDekanatBtn = document.getElementById('addDekanat');
+        if (addDekanatBtn) {
+            addDekanatBtn.addEventListener('click', function() {
+                collectFormData();
+                editData[editFakIndex].dekanat.push({ jabatan: '', nama: '' });
+                renderEditForm();
+            });
+        }
+
+        // Remove dekanat
+        document.querySelectorAll('[data-remove-dekanat]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                collectFormData();
+                var idx = parseInt(this.getAttribute('data-remove-dekanat'), 10);
+                editData[editFakIndex].dekanat.splice(idx, 1);
+                renderEditForm();
+            });
+        });
+
+        // Add prodi
+        var addProdiBtn = document.getElementById('addProdi');
+        if (addProdiBtn) {
+            addProdiBtn.addEventListener('click', function() {
+                collectFormData();
+                var prodiArr = getProdi(editData[editFakIndex]);
+                prodiArr.push({ prodi: '', ketua: '', sekretaris: '' });
+                setProdi(editData[editFakIndex], prodiArr);
+                renderEditForm();
+            });
+        }
+
+        // Remove prodi
+        document.querySelectorAll('[data-remove-prodi]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                collectFormData();
+                var idx = parseInt(this.getAttribute('data-remove-prodi'), 10);
+                var prodiArr = getProdi(editData[editFakIndex]);
+                prodiArr.splice(idx, 1);
+                setProdi(editData[editFakIndex], prodiArr);
+                renderEditForm();
+            });
+        });
+    }
+
+    function setNestedValue(obj, path, value) {
+        var parts = path.split('.');
+        var current = obj;
+        for (var i = 0; i < parts.length - 1; i++) {
+            var key = parts[i];
+            var nextKey = parts[i + 1];
+            if (!isNaN(parseInt(nextKey, 10)) && !Array.isArray(current[key])) {
+            }
+            if (key === 'prodi') {
+                current = getProdi(current);
+            } else {
+                current = current[key];
+            }
+        }
+        if (current) {
+            current[parts[parts.length - 1]] = value;
+        }
+    }
+
+    function collectFormData() {
+        document.querySelectorAll('[data-bind]').forEach(function(input) {
+            var path = input.getAttribute('data-bind');
+            setNestedValue(editData[editFakIndex], path, input.value);
+        });
+    }
+
+    function openPasswordModal() {
+        var overlay = document.getElementById('fakPwOverlay');
+        var input = document.getElementById('fakPwInput');
+        var error = document.getElementById('fakPwError');
+        overlay.classList.add('open');
+        input.value = '';
+        input.classList.remove('error');
+        error.textContent = '';
+        setTimeout(function() { input.focus(); }, 100);
+    }
+
+    function closePasswordModal() {
+        document.getElementById('fakPwOverlay').classList.remove('open');
+    }
+
+    async function attemptLogin() {
+        var input = document.getElementById('fakPwInput');
+        var error = document.getElementById('fakPwError');
+        var val = input.value.trim();
+
+        var encoder = new TextEncoder();
+        var data = encoder.encode(val);
+        var hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        var hashArray = Array.from(new Uint8Array(hashBuffer));
+        var hashHex = hashArray.map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+
+        if (hashHex === ADMIN_PASS_HASH) {
+            isAdminMode = true;
+            document.getElementById('fakEditBtn').classList.add('visible');
+            closePasswordModal();
+            toast('✅ Mode admin aktif!');
+        } else {
+            input.classList.add('error');
+            error.textContent = 'Password salah, coba lagi.';
+            setTimeout(function() { input.classList.remove('error'); }, 500);
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    // Keyboard shortcut: Ctrl+Shift+E
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+            e.preventDefault();
+            if (isAdminMode) {
+                toast('ℹ️ Mode admin sudah aktif');
+                return;
+            }
+            openPasswordModal();
+        }
+    });
+
+    // Password modal events
+    document.getElementById('fakPwSubmit').addEventListener('click', attemptLogin);
+    document.getElementById('fakPwCancel').addEventListener('click', closePasswordModal);
+    document.getElementById('fakPwInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); attemptLogin(); }
+        if (e.key === 'Escape') { closePasswordModal(); }
+    });
+    document.getElementById('fakPwOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closePasswordModal();
+    });
+
+    document.getElementById('fakEditBtn').addEventListener('click', function() {
+        if (!isAdminMode) return;
+        editData = loadData().slice(); 
+        editFakIndex = activeFakultasIndex;
+        document.getElementById('fakModalOverlay').classList.add('open');
+        renderEditForm();
+    });
+
+    function closeModal() {
+        document.getElementById('fakModalOverlay').classList.remove('open');
+        editData = null;
+    }
+    document.getElementById('fakModalClose').addEventListener('click', closeModal);
+    document.getElementById('fakCancelBtn').addEventListener('click', closeModal);
+    document.getElementById('fakModalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    document.getElementById('fakSaveBtn').addEventListener('click', function() {
+        collectFormData();
+        saveData(editData);
+        closeModal();
+        renderPage();
+        toast('✅ Data berhasil disimpan! Gunakan Export JSON lalu tempel di Code Injection agar publik bisa melihat.');
+    });
+
+    document.getElementById('fakExportBtn').addEventListener('click', function() {
+        collectFormData();
+        var all = loadAllData();
+        all.fakultas = editData;
+        var jsonStr = JSON.stringify(all, null, 2);
+        var snippet = '<scr' + 'ipt>\nwindow.UNAS_FAKULTAS_DATA = ' + jsonStr + ';\n</scr' + 'ipt>';
+        document.getElementById('fakJsonTextarea').value = snippet;
+        document.getElementById('fakJsonOverlay').classList.add('open');
+    });
+
+    // Import JSON
+    document.getElementById('fakImportBtn').addEventListener('click', function() {
+        document.getElementById('fakJsonTextarea').value = '';
+        document.getElementById('fakJsonOverlay').classList.add('open');
+    });
+
+    // JSON modal close
+    function closeJsonModal() {
+        document.getElementById('fakJsonOverlay').classList.remove('open');
+    }
+    document.getElementById('fakJsonClose').addEventListener('click', closeJsonModal);
+    document.getElementById('fakJsonCancel').addEventListener('click', closeJsonModal);
+
+    // JSON apply
+    document.getElementById('fakJsonApply').addEventListener('click', function() {
+        var text = document.getElementById('fakJsonTextarea').value.trim();
+        if (!text) {
+            toast('⚠️ JSON kosong!');
+            return;
+        }
+        var jsonOnly = text
+            .replace(/^<script>\s*/i, '')
+            .replace(/\s*<\/script>\s*$/i, '')
+            .replace(/^window\.UNAS_FAKULTAS_DATA\s*=\s*/i, '')
+            .replace(/;\s*$/, '');
+        try {
+            var parsed = JSON.parse(jsonOnly);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.fakultas) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                editData = parsed.fakultas;
+            } else if (Array.isArray(parsed)) {
+                editData = parsed;
+            } else {
+                toast('⚠️ JSON harus berupa object { fakultas: [...], badan_biro: [...] } atau array!');
+                return;
+            }
+            editFakIndex = 0;
+            closeJsonModal();
+            renderEditForm();
+            toast('✅ JSON berhasil diterapkan!');
+        } catch(e) {
+            toast('❌ JSON tidak valid: ' + e.message);
+        }
+    });
+
+    renderPage();
+})();
+</script>

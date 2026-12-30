@@ -1,0 +1,209 @@
+<section
+  id="galeri"
+  class="bg-[#f0fdfa] py-16 md:py-24 relative overflow-hidden"
+>
+  <!-- Elemen Dekoratif Background -->
+  <div
+    class="pointer-events-none absolute left-0 top-0 hidden h-full w-1/2 bg-gradient-to-br from-[#f0fdfa]/60 to-transparent lg:block"
+  ></div>
+  <div
+    class="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#e3f2e8]/40 md:blur-3xl"
+  ></div>
+
+  <div class="mx-auto w-full max-w-[1180px] px-4 sm:px-5 md:px-6 relative z-10">
+
+    <div
+      data-reveal
+      class="mx-auto max-w-3xl text-center opacity-0 translate-y-6 transition-all duration-700 ease-out"
+    >
+      <span
+        class="inline-flex rounded-full bg-[#e3f2e8] px-[0.7rem] py-[0.35rem] text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[#13653f]"
+      >Potret Kegiatan</span>
+      <h2
+        class="mt-5 text-3xl font-extrabold leading-tight text-[#163523] md:text-5xl"
+      > Galeri <span class="text-[#13653f]"> UNAS </span></h2>
+      <p
+        class="mx-auto mt-5 max-w-[650px] text-base leading-relaxed text-[#4a5c53] md:text-lg"
+      >
+        Eksplorasi ragam fasilitas, semarak kegiatan mahasiswa, dan berbagai
+        momen penting yang terekam di Universitas Nasional.
+      </p>
+    </div>
+
+    <div class="mt-14 news-slider-wrapper">
+      <div
+        class="mb-6 flex flex-wrap items-center justify-between gap-4 max-[640px]:flex-col max-[640px]:items-center"
+      >
+
+        <div class="inline-flex items-center gap-[0.65rem] shrink-0">
+          <button
+            type="button"
+            data-news-nav="prev"
+            aria-label="Geser ke galeri sebelumnya"
+            class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-news-nav="next"
+            aria-label="Geser ke galeri berikutnya"
+            class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#d4e7da] bg-white text-[#1a4a31] transition-all duration-200 ease-out hover:-translate-y-px hover:border-[#98cdb0] hover:bg-[#e8f5ee] disabled:cursor-not-allowed disabled:opacity-50 disabled:transform-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <a
+          href="/tag/galeri/"
+          class="shrink-0 inline-flex items-center justify-center rounded-full border border-[#b8d7c4] bg-white px-6 py-2.5 text-[0.95rem] font-bold text-[#1b4d33] transition-all duration-200 hover:-translate-y-px hover:border-[#8cc4a6] hover:bg-[#eff8f3] max-[640px]:w-full"
+        >
+          Jelajahi Semua Galeri
+        </a>
+      </div>
+
+      <div
+        data-news-slider
+        class="flex snap-x snap-mandatory overflow-x-auto gap-4 md:gap-5 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style="overflow-y:hidden;"
+      >
+        {{#get "posts" limit="8" filter="tag:galeri" include="tags"}}
+          {{#foreach posts}}
+            <a
+              href="{{url}}"
+              data-news-card
+              class="group relative flex min-w-0 shrink-0 basis-[85%] snap-start flex-col aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[#f8faf9] transition-all duration-500 sm:basis-[calc((100%-1.25rem)/2)] md:aspect-[4/3] lg:aspect-[4/3] lg:basis-[calc((100%-2.5rem)/3)]"
+            >
+
+              {{#if feature_image}}
+                <img
+                  src="{{img_url feature_image size="m"}}"
+                  alt="{{title}}"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-110"
+                  loading="lazy"
+                />
+              {{else}}
+                <div
+                  class="absolute inset-0 flex items-center justify-center bg-[#e8f5ee]"
+                >
+                  <svg
+                    class="w-14 h-14 text-[#98cdb0]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                </div>
+              {{/if}}
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#0a1e12]/95 via-[#0a1e12]/20 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90"
+              ></div>
+
+              <div
+                class="absolute inset-0 flex flex-col justify-end p-5 lg:p-6 overflow-hidden"
+              >
+                <div class="relative w-full">
+
+                  <div
+                    class="flex flex-wrap items-center gap-2 transform transition-all duration-[400ms] ease-out group-hover:translate-y-4 group-hover:opacity-0 group-hover:invisible"
+                  >
+                    {{#foreach tags limit="1"}}
+                      <span
+                        class="inline-flex rounded-md bg-[#13653f]/90 px-2.5 py-1 text-[0.75rem] font-bold tracking-wide text-white md:backdrop-blur-sm"
+                      >
+                        {{name}}
+                      </span>
+                    {{/foreach}}
+                    <span
+                      class="inline-flex items-center text-[0.75rem] font-medium text-[#d4e7da]"
+                    >
+                      <svg
+                        class="mr-1.5 w-3.5 h-3.5 opacity-80"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      ><path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        ></path></svg>
+                      {{date format="DD MMM YYYY"}}
+                    </span>
+                  </div>
+
+                  <div
+                    class="absolute left-0 bottom-0 w-full transform translate-y-4 opacity-0 invisible transition-all duration-[400ms] ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible flex flex-col justify-end"
+                  >
+                    <h3
+                      class="m-0 text-lg md:text-xl font-bold leading-snug text-white"
+                    >
+                      {{title}}
+                    </h3>
+                  </div>
+
+                </div>
+              </div>
+            </a>
+          {{else}}
+            <div
+              class="w-full py-20 text-center rounded-[1.25rem] border border-dashed border-[#d4e7da] bg-[#f8faf9] col-span-full mx-auto max-w-3xl block"
+            >
+              <div
+                class="mx-auto mb-5 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#e8f5ee]"
+              >
+                <svg
+                  class="h-8 w-8 text-[#13653f]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-[#163523]">Belum Ada Galeri</h3>
+              <p class="mt-2 text-[#4a5c53]">Dokumentasi kegiatan kampus belum
+                tersedia saat ini.</p>
+            </div>
+          {{/foreach}}
+        {{/get}}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,457 @@
+<header class="fixed inset-x-0 top-0 z-50 w-full border-b border-[#ddecdd] bg-[#f6fdf8]/90 backdrop-blur">
+    <div class="mx-auto flex h-[80px] w-full max-w-[1240px] items-center gap-[1.1rem] px-4 sm:px-6 lg:px-8">
+        <a href="{{@site.url}}" class="inline-flex shrink-0 items-center" aria-label="Beranda Universitas Nasional">
+            <img class="block h-[52px] w-auto max-w-none max-[900px]:h-11" src="{{asset 'assets\images\navbar/logo-unas-unggul.png'}}" alt="Logo UNAS Unggul" loading="eager" decoding="async">
+        </a>
+
+        <nav class="ml-[0.2rem] min-w-0 flex-1 max-[900px]:hidden" aria-label="Main navigation">
+            <ul class="m-0 flex list-none flex-wrap justify-start gap-x-1 gap-y-[0.15rem] p-0">
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-about"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-about"
+                    >
+                        Tentang UNAS
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-about">
+                        <li><a href="/profil" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Profil</a></li>
+                        <li><a href="/sejarah" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Sejarah</a></li>
+                        <li><a href="/visi-dan-misi" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Visi dan Misi</a></li>
+                        <li><a href="/pernyataan-kebijakan-dan-sasaran-mutu" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Pernyataan Kebijakan dan Sasaran Mutu</a></li>
+                        <li class="nu-nav-item-dropdown relative">
+                            <button
+                                class="nu-nav-dropdown-toggle flex w-full items-center justify-between rounded-lg bg-transparent px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]"
+                                id="nu-nav-dropdown-toggle-leaders"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-nav-dropdown-leaders"
+                            >
+                                Pimpinan
+                                <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="absolute left-[calc(100%-2px)] top-[-0.25rem] z-[26] min-w-[210px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-leaders">
+                                <li><a href="/pimpinan-universitas/" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Universitas Nasional</a></li>
+                                <li><a href="/pimpinan-fakultas/" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Fakultas</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-akademik"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-akademik"
+                    >
+                        Akademik
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-akademik">
+                        <li><a href="/fakultas-dan-program-studi" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Fakultas dan Program Studi</a></li>
+                        <li><a href="/kalender-akademik" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Kalender Akademik</a></li>
+                        <li><a href="/jenjang-akademik" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Jenjang Akademik</a></li>
+                        <li><a href="/akreditasi" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Akreditasi</a></li>
+                        <li><a href="/merdeka-belajar" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Merdeka Belajar</a></li>
+                    </ul>
+                </li>
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-kemahasiswaan"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-kemahasiswaan"
+                    >
+                        Kemahasiswaan
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-kemahasiswaan">
+                        <li><a href="/program-kelas-karyawan" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Program Kelas Karyawan</a></li>
+                        <li><a href="/beasiswa" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Beasiswa</a></li>
+                        <li><a href="/prestasi-mahasiswa" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Prestasi Mahasiswa</a></li>
+                        <li><a href="/biro-kemahasiswaan" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Biro Kemahasiswaan</a></li>
+                        <li><a href="/alumni" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Alumni</a></li>
+                        <li class="nu-nav-item-dropdown relative">
+                            <button
+                                class="nu-nav-dropdown-toggle flex w-full items-center justify-between rounded-lg bg-transparent px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]"
+                                id="nu-nav-dropdown-toggle-kewirausahaan"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-nav-dropdown-kewirausahaan"
+                            >
+                                Kewirausahaan
+                                <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="absolute left-[calc(100%-2px)] top-[-0.25rem] z-[26] min-w-[210px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-kewirausahaan">
+                                <li><a href="/kewirausahaan/silabu" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Silabu</a></li>
+                                <li class="nu-nav-item-dropdown relative">
+                                    <button
+                                        class="nu-nav-dropdown-toggle flex w-full items-center justify-between rounded-lg bg-transparent px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]"
+                                        id="nu-nav-dropdown-toggle-kegiatan-galeri"
+                                        type="button"
+                                        aria-expanded="false"
+                                        aria-controls="nu-nav-dropdown-kegiatan-galeri"
+                                    >
+                                        Kegiatan Galeri
+                                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                                    </button>
+                                    <ul class="absolute left-[calc(100%-2px)] top-[-0.25rem] z-[26] min-w-[210px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-kegiatan-galeri">
+                                        <li><a href="/kewirausahaan/kegiatan-galeri/2017" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">2017</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nu-nav-item-dropdown relative">
+                            <button
+                                class="nu-nav-dropdown-toggle flex w-full items-center justify-between rounded-lg bg-transparent px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]"
+                                id="nu-nav-dropdown-toggle-konseling"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-nav-dropdown-konseling"
+                            >
+                                Badan Konseling Mahasiswa
+                                <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="absolute left-[calc(100%-2px)] top-[-0.25rem] z-[26] min-w-[210px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-konseling">
+                                <li><a href="/badan-konseling-mahasiswa/program-kerja" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Program Kerja</a></li>
+                                <li><a href="/badan-konseling-mahasiswa/kegiatan" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Kegiatan</a></li>
+                                <li><a href="/badan-konseling-mahasiswa/e-konseling" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">E Konseling</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-riset"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-riset"
+                    >
+                        Riset
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-riset">
+                        <li><a href="/penelitian-dan-pengabdian-masyarakat" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Penelitian dan Pengabdian Masyarakat</a></li>
+                        <li><a href="/renstra-penelitian" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Renstra Penelitian</a></li>
+                        <li><a href="/panduan-penelitian" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Panduan Penelitian</a></li>
+                        <li><a href="/renstra-pengabdian-kepada-masyarakat" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Renstra Pengabdian Kepada Masyarakat</a></li>
+                        <li><a href="/e-journal" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">E-Journal</a></li>
+                    </ul>
+                </li>
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-jurnal"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-jurnal"
+                    >
+                        Jurnal
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-jurnal">
+                        <li><a href="/jurnal-nasional" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Jurnal Nasional</a></li>
+                        <li><a href="/jurnal-internasional" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Jurnal Internasional</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/pusat-studi" class="inline-flex items-center rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f] hover:bg-[#e7f5ec]">Pusat Studi</a>
+                </li>
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-kampus"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-kampus"
+                    >
+                        Kampus
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-kampus">
+                        <li><a href="/laporan-rektor" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Laporan Rektor</a></li>
+                        <li><a href="/kerja-sama" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Kerja Sama</a></li>
+                        <li><a href="/perpustakaan" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Perpustakaan</a></li>
+                        <li class="nu-nav-item-dropdown relative">
+                            <button
+                                class="nu-nav-dropdown-toggle flex w-full items-center justify-between rounded-lg bg-transparent px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]"
+                                id="nu-nav-dropdown-toggle-galeri"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-nav-dropdown-galeri"
+                            >
+                                Galeri
+                                <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="absolute left-[calc(100%-2px)] top-[-0.25rem] z-[26] min-w-[210px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-galeri">
+                                <li><a href="/galeri/foto-kegiatan" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Galeri Foto Kegiatan</a></li>
+                                <li><a href="/galeri/ppmb" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">PPMB</a></li>
+                                <li><a href="/galeri/wisuda" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Wisuda</a></li>
+                                <li><a href="/galeri/plba" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">PLBA</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/fasilitas" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Fasilitas</a></li>
+                        <li><a href="/video" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Video</a></li>
+                        <li><a href="/peta-kampus" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Peta Kampus</a></li>
+                        <li><a href="/rute-menuju-unas" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Rute Menuju UNAS</a></li>
+                        <li><a href="/peta-akses-disabilitas" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Peta Akses Disabilitas</a></li>
+                    </ul>
+                </li>
+                <li class="nu-nav-item-dropdown relative">
+                    <button
+                        class="nu-nav-dropdown-toggle inline-flex items-center gap-[0.35rem] rounded-lg px-3 py-[0.45rem] text-[0.98rem] font-bold leading-[1.2] text-[#13653f]"
+                        id="nu-nav-dropdown-toggle-conference"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-nav-dropdown-conference"
+                    >
+                        International Conference
+                        <span class="nu-nav-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="absolute left-0 top-[calc(100%-1px)] z-[25] min-w-[200px] list-none rounded-xl border border-[#d9e9de] bg-white p-[0.45rem] shadow-[0_16px_34px_rgba(19,42,28,0.12)] opacity-0 invisible pointer-events-none -translate-y-1 scale-95 origin-top-left transition-all duration-200 ease-out will-change-transform" id="nu-nav-dropdown-conference">
+                        <li><a href="/international-conference/economics-and-business" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Economics and Business</a></li>
+                        <li><a href="/international-conference/global-issue" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Global Issue</a></li>
+                        <li><a href="/international-conference/health-sciences" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Health Sciences</a></li>
+                        <li><a href="/international-conference/social-politics" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Social Politics</a></li>
+                        <li><a href="/international-conference/multidimensional-applied-linguistics" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Multidimensional Applied Linguistics</a></li>
+                        <li><a href="/international-conference/natural-products-and-chronic-diseases" class="block w-full rounded-lg px-[0.65rem] py-[0.55rem] text-left text-[0.92rem] font-bold text-[#1a422a] hover:bg-[#e7f5ec] hover:text-[#13653f]">Natural Products and Chronic Diseases</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <button class="hidden ml-auto h-[42px] w-[42px] flex-col items-center justify-center gap-[5px] rounded-[10px] border border-[#d5e5db] bg-white transition-colors duration-200 max-[900px]:inline-flex" id="nu-menu-toggle" aria-label="Open menu" aria-expanded="false">
+            <span class="block h-[2px] w-[22px] origin-center bg-[#143621] transition-all duration-300"></span><span class="block h-[2px] w-[22px] origin-center bg-[#143621] transition-all duration-300"></span><span class="block h-[2px] w-[22px] origin-center bg-[#143621] transition-all duration-300"></span>
+        </button>
+    </div>
+
+    <div class="hidden border-t border-[#d5e5db] bg-[#f4fbf5] max-h-[calc(100vh-80px)] overflow-y-auto" id="nu-mobile-nav" aria-hidden="true">
+        <div class="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8 pb-10">
+            <ul class="m-0 list-none py-4">
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-about"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-about"
+                    >
+                        Tentang UNAS
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-about">
+                        <li><a href="/profil" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Profil</a></li>
+                        <li><a href="/sejarah" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Sejarah</a></li>
+                        <li><a href="/visi-dan-misi" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Visi dan Misi</a></li>
+                        <li><a href="/pernyataan-kebijakan-dan-sasaran-mutu" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Pernyataan Kebijakan dan Sasaran Mutu</a></li>
+                        <li class="nu-mobile-item-dropdown">
+                            <button
+                                class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                                id="nu-mobile-dropdown-toggle-leaders"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-mobile-dropdown-leaders"
+                            >
+                                Pimpinan
+                                <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-leaders">
+                                <li><a href="/pimpinan-universitas/" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Pimpinan</a></li>
+                                <li><a href="/pimpinan-fakultas/" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Fakultas</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-akademik"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-akademik"
+                    >
+                        Akademik
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-akademik">
+                        <li><a href="/fakultas-dan-program-studi" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Fakultas dan Program Studi</a></li>
+                        <li><a href="/kalender-akademik" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Kalender Akademik</a></li>
+                        <li><a href="/jenjang-akademik" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Jenjang Akademik</a></li>
+                        <li><a href="/akreditasi" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Akreditasi</a></li>
+                        <li><a href="/merdeka-belajar" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Merdeka Belajar</a></li>
+                    </ul>
+                </li>
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-kemahasiswaan"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-kemahasiswaan"
+                    >
+                        Kemahasiswaan
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-kemahasiswaan">
+                        <li><a href="/program-kelas-karyawan" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Program Kelas Karyawan</a></li>
+                        <li><a href="/beasiswa" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Beasiswa</a></li>
+                        <li><a href="/prestasi-mahasiswa" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Prestasi Mahasiswa</a></li>
+                        <li><a href="/biro-kemahasiswaan" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Biro Kemahasiswaan</a></li>
+                        <li><a href="/alumni" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Alumni</a></li>
+                        <li class="nu-mobile-item-dropdown">
+                            <button
+                                class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                                id="nu-mobile-dropdown-toggle-kewirausahaan"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-mobile-dropdown-kewirausahaan"
+                            >
+                                Kewirausahaan
+                                <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-kewirausahaan">
+                                <li><a href="/kewirausahaan/silabu" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Silabu</a></li>
+                                <li class="nu-mobile-item-dropdown">
+                                    <button
+                                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                                        id="nu-mobile-dropdown-toggle-kegiatan-galeri"
+                                        type="button"
+                                        aria-expanded="false"
+                                        aria-controls="nu-mobile-dropdown-kegiatan-galeri"
+                                    >
+                                        Kegiatan Galeri
+                                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                                    </button>
+                                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-kegiatan-galeri">
+                                        <li><a href="/kewirausahaan/kegiatan-galeri/2017" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">2017</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nu-mobile-item-dropdown">
+                            <button
+                                class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                                id="nu-mobile-dropdown-toggle-konseling"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-mobile-dropdown-konseling"
+                            >
+                                Badan Konseling Mahasiswa
+                                <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-konseling">
+                                <li><a href="/badan-konseling-mahasiswa/program-kerja" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Program Kerja</a></li>
+                                <li><a href="/badan-konseling-mahasiswa/kegiatan" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Kegiatan</a></li>
+                                <li><a href="/badan-konseling-mahasiswa/e-konseling" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">E Konseling</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-riset"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-riset"
+                    >
+                        Riset
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-riset">
+                        <li><a href="/penelitian-dan-pengabdian-masyarakat" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Penelitian dan Pengabdian Masyarakat</a></li>
+                        <li><a href="/renstra-penelitian" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Renstra Penelitian</a></li>
+                        <li><a href="/panduan-penelitian" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Panduan Penelitian</a></li>
+                        <li><a href="/renstra-pengabdian-kepada-masyarakat" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Renstra Pengabdian Kepada Masyarakat</a></li>
+                        <li><a href="/e-journal" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">E-Journal</a></li>
+                    </ul>
+                </li>
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-jurnal"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-jurnal"
+                    >
+                        Jurnal
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-jurnal">
+                        <li><a href="/jurnal-nasional" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Jurnal Nasional</a></li>
+                        <li><a href="/jurnal-internasional" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Jurnal Internasional</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/pusat-studi" class="block border-b border-dashed border-[#d1e5d9] py-[0.68rem] text-left font-semibold text-[#1a422a]">Pusat Studi</a>
+                </li>
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-kampus"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-kampus"
+                    >
+                        Kampus
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-kampus">
+                        <li><a href="/laporan-rektor" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Laporan Rektor</a></li>
+                        <li><a href="/kerja-sama" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Kerja Sama</a></li>
+                        <li><a href="/perpustakaan" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Perpustakaan</a></li>
+                        <li class="nu-mobile-item-dropdown">
+                            <button
+                                class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                                id="nu-mobile-dropdown-toggle-galeri"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="nu-mobile-dropdown-galeri"
+                            >
+                                Galeri
+                                <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                            </button>
+                            <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-galeri">
+                                <li><a href="/galeri/foto-kegiatan" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Galeri Foto Kegiatan</a></li>
+                                <li><a href="/galeri/ppmb" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">PPMB</a></li>
+                                <li><a href="/galeri/wisuda" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Wisuda</a></li>
+                                <li><a href="/galeri/plba" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">PLBA</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/fasilitas" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Fasilitas</a></li>
+                        <li><a href="/video" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Video</a></li>
+                        <li><a href="/peta-kampus" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Peta Kampus</a></li>
+                        <li><a href="/rute-menuju-unas" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Rute Menuju UNAS</a></li>
+                        <li><a href="/peta-akses-disabilitas" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Peta Akses Disabilitas</a></li>
+                    </ul>
+                </li>
+                <li class="nu-mobile-item-dropdown">
+                    <button
+                        class="nu-mobile-dropdown-toggle flex w-full items-center justify-between border-b border-dashed border-[#d1e5d9] bg-transparent py-[0.68rem] text-left font-semibold text-[#1a422a]"
+                        id="nu-mobile-dropdown-toggle-conference"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="nu-mobile-dropdown-conference"
+                    >
+                        International Conference
+                        <span class="nu-mobile-caret text-[0.72rem] transition-transform duration-200" aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="hidden m-0 list-none pl-3 pb-2" id="nu-mobile-dropdown-conference">
+                        <li><a href="/international-conference/economics-and-business" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Economics and Business</a></li>
+                        <li><a href="/international-conference/global-issue" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Global Issue</a></li>
+                        <li><a href="/international-conference/health-sciences" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Health Sciences</a></li>
+                        <li><a href="/international-conference/social-politics" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Social Politics</a></li>
+                        <li><a href="/international-conference/multidimensional-applied-linguistics" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Multidimensional Applied Linguistics</a></li>
+                        <li><a href="/international-conference/natural-products-and-chronic-diseases" class="block border-b border-dashed border-[#dbeadf] py-[0.52rem] text-[0.92rem] font-semibold text-[#2f5b42]">Natural Products and Chronic Diseases</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</header>
