@@ -1,0 +1,42 @@
+routes:
+  /berita/:
+    template: custom-berita
+
+  # Halaman Tentang UNAS
+  /profil/:
+    template: custom-tentang-profil
+  /sejarah/:
+    template: custom-tentang-sejarah
+  /visi-dan-misi/:
+    template: custom-tentang-visi-misi
+  /pernyataan-kebijakan-dan-sasaran-mutu/:
+    template: custom-tentang-kebijakan-mutu
+  /pimpinan-universitas/:
+    template: custom-tentang-pimpinan-unas
+  /pimpinan-fakultas/:
+    template: custom-tentang-pimpinan-fakultas
+
+  # Halaman Akademik
+  /akreditasi/:
+    template: custom-akademik-akreditasi
+  /fakultas-dan-program-studi/:
+    template: custom-akademik-fk-prodi
+  /kalender-akademik/:
+    template: custom-akademik-kalender-akademik
+  /jenjang-akademik/:
+    template: custom-akademik-jenjang-akademik
+  /merdeka-belajar/:
+    template: custom-akademik-merdeka-belajar
+
+  # Halaman Kemahasiswaan
+  /prestasi-mahasiswa/:
+    template: custom-kemahasiswaan-prestasi-mahasiswa
+
+collections:
+  /:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

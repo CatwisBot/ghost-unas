@@ -38,12 +38,22 @@ cd content/themes
 git clone https://github.com/CatwisBot/ghost-unas.git universitas-nasional
 ```
 
-### 3. Restart Ghost & aktifkan tema
+### 3. Pasang `routes.yaml` (wajib agar halaman custom tidak 404)
 
-Kembali ke root folder Ghost (`ghost-unas`):
+Kembali ke root folder Ghost (`ghost-unas`), lalu salin file `routes.yaml` dari tema ke `content/settings/`:
 
 ```bash
 cd ../..
+cp content/themes/universitas-nasional/routes.yaml content/settings/routes.yaml
+```
+
+*(Di PowerShell Windows bisa juga pakai: `Copy-Item content/themes/universitas-nasional/routes.yaml content/settings/routes.yaml`)*
+
+> **Alternatif lewat Ghost Admin:** Upload file `routes.yaml` melalui **Settings → Labs → Routes → Upload routes file**.
+
+### 4. Restart Ghost & aktifkan tema
+
+```bash
 ghost restart
 ```
 
@@ -112,6 +122,7 @@ universitas-nasional/
 ├── post.hbs
 ├── tag.hbs
 ├── package.json
+├── routes.yaml                  # Mapping route halaman custom (copy ke content/settings/)
 ├── tailwind.config.js
 └── vite.config.js
 ```
