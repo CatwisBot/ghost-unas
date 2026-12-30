@@ -115,9 +115,3 @@ universitas-nasional/
 ├── tailwind.config.js
 └── vite.config.js
 ```
-
----
-
-## Lisensi
-
-MIT — UNAS Web Team (`webmaster@unas.ac.id`)
